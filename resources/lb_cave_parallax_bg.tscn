@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://dj8t8ndp3nmok"]
+
+[ext_resource type="Texture2D" uid="uid://2t8trx78dt7e" path="res://assets/textures/Backgrounds/1.png" id="1_tkve5"]
+[ext_resource type="Texture2D" uid="uid://cudi6eg4hejfo" path="res://assets/textures/Backgrounds/2.png" id="2_ldigj"]
+[ext_resource type="Texture2D" uid="uid://dstp0y45els4v" path="res://assets/textures/Backgrounds/3fx.png" id="3_ysfr8"]
+[ext_resource type="Texture2D" uid="uid://dhbog11x8guc8" path="res://assets/textures/Backgrounds/4.png" id="4_f1mt0"]
+[ext_resource type="Texture2D" uid="uid://dp5t2euascvsv" path="res://assets/textures/Backgrounds/5.png" id="5_b136j"]
+[ext_resource type="Texture2D" uid="uid://cg155mhqqpi6j" path="res://assets/textures/Backgrounds/6fx.png" id="6_1tev5"]
+[ext_resource type="Texture2D" uid="uid://brcpooq04jiv7" path="res://assets/textures/Backgrounds/7.png" id="7_fgycg"]
+[ext_resource type="Texture2D" uid="uid://hc6tba2d55yd" path="res://assets/textures/Backgrounds/8fx.png" id="8_o3owp"]
+[ext_resource type="Texture2D" uid="uid://drenab3j1o7nj" path="res://assets/textures/Backgrounds/9.png" id="9_vjeub"]
+
+[node name="ParallaxBackground" type="Node2D" unique_id=1072951107]
+z_index = -100
+position = Vector2(7000, 0)
+scale = Vector2(0.7, 0.7)
+
+[node name="ParallaxBackground1" type="Parallax2D" parent="." unique_id=163891154]
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(1920, 0)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground1" unique_id=1190733819]
+texture = ExtResource("1_tkve5")
+
+[node name="ParallaxBackground2" type="Parallax2D" parent="." unique_id=368921131]
+scroll_scale = Vector2(0.2, 0.2)
+repeat_size = Vector2(1920, 0)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground2" unique_id=1499765520]
+texture = ExtResource("2_ldigj")
+
+[node name="ParallaxBackground3" type="Parallax2D" parent="." unique_id=2097981433]
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(1920, 0)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground3" unique_id=123715365]
+texture = ExtResource("3_ysfr8")
+
+[node name="ParallaxBackground4" type="Parallax2D" parent="." unique_id=621426948]
+scroll_scale = Vector2(0.4, 0.4)
+repeat_size = Vector2(1920, 0)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground4" unique_id=683978114]
+texture = ExtResource("4_f1mt0")
+
+[node name="ParallaxBackground5" type="Parallax2D" parent="." unique_id=2033322621]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(1920, 0)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground5" unique_id=287154821]
+texture = ExtResource("5_b136j")
+
+[node name="ParallaxBackground6" type="Parallax2D" parent="." unique_id=1279271937]
+scroll_scale = Vector2(0.6, 0.6)
+repeat_size = Vector2(1920, 0)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground6" unique_id=925051838]
+texture = ExtResource("6_1tev5")
+
+[node name="ParallaxBackground7" type="Parallax2D" parent="." unique_id=1612364174]
+scroll_scale = Vector2(0.7, 0.7)
+repeat_size = Vector2(1920, 0)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground7" unique_id=1338393937]
+texture = ExtResource("7_fgycg")
+
+[node name="ParallaxBackground8" type="Parallax2D" parent="." unique_id=828852793]
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(1920, 0)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground8" unique_id=1276797401]
+texture = ExtResource("8_o3owp")
+
+[node name="ParallaxBackground9" type="Parallax2D" parent="." unique_id=204605600]
+scroll_scale = Vector2(0.9, 0.9)
+repeat_size = Vector2(1920, 0)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground9" unique_id=794403819]
+texture = ExtResource("9_vjeub")

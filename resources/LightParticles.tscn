@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://juqfoaqyrd4h"]
+
+[sub_resource type="Gradient" id="Gradient_mv7ld"]
+offsets = PackedFloat32Array(0, 0.9539376, 1)
+colors = PackedColorArray(1, 0.98483336, 0.93, 0.5882353, 0.91, 0.28816667, 0, 0.5882353, 0.91, 0.28816667, 0, 0)
+
+[node name="LightParticles" type="Node2D" unique_id=1713647228]
+
+[node name="LightAmbientParticles" type="CPUParticles2D" parent="." unique_id=1073263473]
+amount = 600
+lifetime = 600.0
+emission_shape = 3
+emission_rect_extents = Vector2(1, 200)
+spread = 2.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 50.0
+angular_velocity_min = -10.0
+angular_velocity_max = 10.0
+linear_accel_min = -0.2
+linear_accel_max = 0.2
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_mv7ld")

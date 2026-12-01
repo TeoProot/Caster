@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b7nge7fha784t"]
+
+[ext_resource type="Shader" uid="uid://p7agyi8dmq6q" path="res://resources/Fog.gdshader" id="1_wohdx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i3pu7"]
+shader = ExtResource("1_wohdx")
+shader_parameter/move_direction = Vector2(0.15, 0.03)
+shader_parameter/time_scale = 0.5
+shader_parameter/fog_color = Color(0.7160028, 0.75706184, 0.8278936, 0.6392157)
+shader_parameter/fog_density = 0.150000007125
+shader_parameter/fog_scale = 2.1830000561925003
+
+[node name="Fog" type="Node2D" unique_id=1208004827]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=681810402]
+material = SubResource("ShaderMaterial_i3pu7")
+offset_right = 319.0
+offset_bottom = 180.0

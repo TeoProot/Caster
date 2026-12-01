@@ -1,0 +1,4 @@
+[gd_resource type="RectangleShape2D" format=3 uid="uid://cblpq6e63kb0j"]
+
+[resource]
+size = Vector2(18, 24)

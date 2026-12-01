@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Abilities" format=3 uid="uid://b6dp2qgdoft6t"]
+
+[ext_resource type="Script" uid="uid://4skqbf0j75q3" path="res://scripts/abilitiesSave.gd" id="1_ql30t"]
+
+[resource]
+script = ExtResource("1_ql30t")
+unlocked = 19
+use_in_editor_runs = false
+metadata/_custom_type_script = "uid://4skqbf0j75q3"

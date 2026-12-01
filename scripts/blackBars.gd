@@ -1,0 +1,36 @@
+extends CanvasLayer
+
+var tween: Tween
+@onready var closed_y: float = $BottomBar.position.y
+@onready var top_closed_y: float = $TopBar.position.y
+
+var default_zoom := Vector2(1, 1)
+
+func _ready():
+	add_to_group("black_bars")
+	var cam = get_viewport().get_camera_2d()
+	if cam:
+		default_zoom = cam.zoom
+
+func trigger(duration: float = 1.0, zoom_amount: float = 1.25, slow_scale: float = 0.7) -> void:
+	if tween and tween.is_valid():
+		tween.kill()
+	
+	var cam = get_viewport().get_camera_2d()
+	tween = create_tween()
+	tween.set_ignore_time_scale(true)
+	tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	
+	tween.tween_property($BottomBar, "position:y", closed_y - 20, 0.7)
+	tween.parallel().tween_property($TopBar, "position:y", top_closed_y + 20, 0.7)
+	tween.parallel().tween_property(Engine, "time_scale", slow_scale, 0.7)
+	if cam: 
+		tween.parallel().tween_property(cam, "zoom", default_zoom * zoom_amount, 0.7)
+	
+	tween.tween_interval(duration)
+	
+	tween.tween_property($BottomBar, "position:y", closed_y, 0.7)
+	tween.parallel().tween_property($TopBar, "position:y", top_closed_y, 0.7)
+	tween.parallel().tween_property(Engine, "time_scale", 1, 0.7)
+	if cam: 
+		tween.parallel().tween_property(cam, "zoom", default_zoom, 0.7)

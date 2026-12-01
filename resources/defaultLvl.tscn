@@ -1,0 +1,20 @@
+[gd_scene format=4 uid="uid://tng804tx3ll3"]
+
+[ext_resource type="PackedScene" uid="uid://bycdqoj8doefv" path="res://resources/player.tscn" id="1_wxd8s"]
+[ext_resource type="PackedScene" uid="uid://dj8t8ndp3nmok" path="res://resources/lb_cave_parallax_bg.tscn" id="3_we14i"]
+[ext_resource type="PackedScene" uid="uid://04hr0cxg08ax" path="res://scenes/foreground.tscn" id="3_yhk0u"]
+
+[node name="DefaultLvl" type="Node2D" unique_id=1081615187]
+
+[node name="Player" parent="." unique_id=1664933005 instance=ExtResource("1_wxd8s")]
+position = Vector2(4, -2)
+
+[node name="ParallaxBackground" parent="." unique_id=1072951107 instance=ExtResource("3_we14i")]
+position = Vector2(5000, -200)
+scale = Vector2(0.6, 0.6)
+
+[node name="SpawnMarker" type="Marker2D" parent="." unique_id=923380423]
+position = Vector2(0, -21)
+
+[node name="Foreground" parent="." unique_id=1756245199 instance=ExtResource("3_yhk0u")]
+tile_map_data = PackedByteArray("AAAIAAIAAAAZAAUAAAAIAAEAAAARAAQAAAAHAAIAAAAaAAEAAAAHAAEAAAATAAEAAAAGAAIAAAAcAAEAAAAGAAEAAAAWAAEAAAAFAAIAAAAdAAEAAAAFAAEAAAAUAAEAAAAEAAIAAAAbAAEAAAAEAAEAAAAVAAEAAAADAAIAAAAcAAEAAAADAAEAAAAUAAEAAAACAAIAAAAZAAEAAAACAAEAAAAXAAEAAAABAAIAAAAaAAEAAAABAAEAAAAUAAEAAAAAAAIAAAAbAAEAAAAAAAEAAAATAAEAAAD//wIAAAAaAAEAAAD//wEAAAAVAAEAAAD+/wIAAAAaAAEAAAD+/wEAAAAVAAEAAAD9/wIAAAAcAAEAAAD9/wEAAAAUAAEAAAD8/wIAAAACAAMAAAD8/wEAAAAVAAEAAAD7/wIAAAACAAMAAAD7/wEAAAATAAEAAAD6/wIAAAACAAMAAAD6/wEAAAAVAAEAAAD5/wIAAAAdAAUAAAD5/wEAAAAQAAQAAAA=")

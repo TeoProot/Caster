@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dydxgn8yy1m32"]
+
+[ext_resource type="Script" uid="uid://b0f5xgsj7s0xr" path="res://scripts/blackBars.gd" id="1_vyel8"]
+
+[node name="BlackBars" type="CanvasLayer" unique_id=611020824 groups=["letterbox"]]
+layer = 100
+script = ExtResource("1_vyel8")
+
+[node name="TopBar" type="ColorRect" parent="." unique_id=667676133]
+z_index = 101
+custom_maximum_size = Vector2(1000, 10000)
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.104
+offset_top = -20.0
+offset_bottom = -18.720001
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BottomBar" type="ColorRect" parent="." unique_id=1928054612]
+z_index = 101
+custom_maximum_size = Vector2(1000, 10000)
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.104
+offset_top = 181.0
+offset_bottom = 182.28
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
