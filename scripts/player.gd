@@ -435,13 +435,22 @@ func try_slash():
 		return
 	if action == Action.SLASH:
 		slash_buffered = true
-	start_slash()
+	elif action == Action.NONE:
+		start_slash()
 
 func start_slash():
 	action = Action.SLASH
 	already_hit.clear()
-
-	# Facing is chosen once, at the start of the swing
+	slash_buffered = false
+	
+	if combo_timer > 0.0:
+		slashIndex = (slashIndex + 1) % maxChainSlash
+	else:
+		slashIndex = 0
+	combo_timer = 0.0
+	
+	currentSlashDamage = slash_damage * get_combo_multi()
+	
 	var h = signf(Input.get_axis("move_left", "move_right"))
 	if h != 0:
 		switch_direction(h)
@@ -450,19 +459,24 @@ func start_slash():
 	if ap.has_animation("slash_1"):
 		ap.stop()
 		ap.play("slash_1")
-		action_time_left = ap.get_animation("slash_1").length
-	else:
 		action_time_left = 0.3
 
+func get_combo_multi() -> float:
+	return comboMultipliers[min(slashIndex, comboMultipliers.size() - 1)]
+
 func update_action(delta):
+	combo_timer = max(combo_timer - delta, 0.0)
 	if action == Action.SLASH:
 		action_time_left -= delta
 		if action_time_left <= 0.0:
 			end_slash()
 
 func end_slash():
-	slash_shape.set_deferred("disabled", true)
+	var chain = slash_buffered
 	cancel_action()
+	combo_timer = combo_window
+	if chain:
+		start_slash()
 
 func _on_slash_hitbox_area_entered(area):
 	var target = area.get_parent()
@@ -470,11 +484,13 @@ func _on_slash_hitbox_area_entered(area):
 		return
 	already_hit.append(target)
 	if target.has_method("take_damage"):
-		target.take_damage(slash_damage, global_position)
+		target.take_damage(currentSlashDamage, global_position)
 
 func cancel_action():
 	slash_shape.set_deferred("disabled", true)
 	action = Action.NONE
+	slash_buffered = false
+	combo_timer = 0.0
 	Engine.time_scale = 1
 	ap.speed_scale = 1.0
 

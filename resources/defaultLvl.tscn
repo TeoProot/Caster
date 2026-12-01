@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bycdqoj8doefv" path="res://resources/player.tscn" id="1_wxd8s"]
 [ext_resource type="PackedScene" uid="uid://dj8t8ndp3nmok" path="res://resources/lb_cave_parallax_bg.tscn" id="3_we14i"]
-[ext_resource type="PackedScene" uid="uid://04hr0cxg08ax" path="res://scenes/foreground.tscn" id="3_yhk0u"]
+[ext_resource type="PackedScene" uid="uid://04hr0cxg08ax" path="res://resources/foreground.tscn" id="3_yhk0u"]
 
 [node name="DefaultLvl" type="Node2D" unique_id=1081615187]
 

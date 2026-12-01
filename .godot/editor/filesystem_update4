@@ -1,0 +1,4 @@
+res://scenes/Lvl0.tscn
+res://scripts/player.gd
+res://resources/player.tscn
+res://resources/Enemies/SlimeEnemy.tscn
