@@ -1,3 +1,7 @@
+PhantomCamera2D
+PhantomCameraHost
+Camera2D
+Camera3D
 AnimationPlayer
 Sprite2D
 CharacterBody2D

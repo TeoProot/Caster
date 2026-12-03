@@ -10,6 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://5iokwjcd0vil" path="res://assets/textures/Player/Main/_CrouchWalk.png" id="4_smehm"]
 [ext_resource type="Script" uid="uid://b8ssyjh0vsnvd" path="res://scripts/hurt_hit_box.gd" id="9_4fqho"]
 [ext_resource type="Texture2D" uid="uid://chmok286x6fl1" path="res://assets/textures/Player/Slash/sprite-sheet.png" id="10_hniyy"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="11_o13wx"]
+[ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="12_b4ru7"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="13_1smv8"]
 
 [sub_resource type="Animation" id="Animation_tuyoq"]
 length = 0.001
@@ -524,16 +527,12 @@ size = Vector2(16, 36)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4fqho"]
 size = Vector2(24, 28)
 
+[sub_resource type="Resource" id="Resource_104dm"]
+script = ExtResource("13_1smv8")
+
 [node name="Player" type="CharacterBody2D" unique_id=1664933005]
 collision_mask = 9
 script = ExtResource("1_g2els")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=66713567]
-position = Vector2(-4, -36)
-zoom = Vector2(0.8, 0.8)
-limit_left = -200
-limit_bottom = 100
-position_smoothing_enabled = true
 
 [node name="PhysicsHitbox" type="CollisionShape2D" parent="." unique_id=463053990]
 visible = false
@@ -596,6 +595,33 @@ scale = Vector2(0.8, 0.8)
 texture = ExtResource("10_hniyy")
 hframes = 5
 vframes = 2
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1378370233]
+top_level = true
+position = Vector2(-4, -36)
+zoom = Vector2(0.8, 0.8)
+limit_enabled = false
+
+[node name="PhantomCameraHost" type="Node" parent="Camera2D" unique_id=259516158]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("11_o13wx")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="PhantomCamera2D" type="Node2D" parent="." unique_id=873135112 node_paths=PackedStringArray("follow_target")]
+top_level = true
+position = Vector2(0, -36)
+script = ExtResource("12_b4ru7")
+follow_mode = 2
+follow_target = NodePath("..")
+zoom = Vector2(0.8, 0.8)
+tween_resource = SubResource("Resource_104dm")
+follow_offset = Vector2(0, -36)
+follow_damping = true
+draw_limits = true
+limit_left = -200
+limit_bottom = 100
+metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 
 [connection signal="timeout" from="CoyoteTimer" to="." method="_on_coyote_timer_timeout"]
 [connection signal="timeout" from="JumpBufferTimer" to="." method="_on_jump_buffer_timer_timeout"]

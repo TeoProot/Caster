@@ -8,15 +8,25 @@ var default_zoom := Vector2(1, 1)
 
 func _ready():
 	add_to_group("black_bars")
+
+func _get_pcam():
 	var cam = get_viewport().get_camera_2d()
-	if cam:
-		default_zoom = cam.zoom
+	if cam == null:
+		return null
+	for child in cam.get_children():
+		if child is PhantomCamera2D:
+			return child.get_active_pcam() as PhantomCamera2D
+	return null
 
 func trigger(duration: float = 1.0, zoom_amount: float = 1.25, slow_scale: float = 0.7) -> void:
-	if tween and tween.is_valid():
+	var interrupted = tween and tween.is_valid()
+	if interrupted:
 		tween.kill()
 	
-	var cam = get_viewport().get_camera_2d()
+	var cam = _get_pcam()
+	if cam and !interrupted:
+		default_zoom = cam.zoom
+	
 	tween = create_tween()
 	tween.set_ignore_time_scale(true)
 	tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)

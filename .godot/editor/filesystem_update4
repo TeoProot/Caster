@@ -1,2 +1,4 @@
-res://resources/player.tscn
-res://resources/simple_enemy.tscn
+res://resources/All Else/Graphics/BlackBars.tscn
+res://addons/phantom_camera/themes/theme.tres
+res://scripts/blackBars.gd
+res://resources/spell.tscn

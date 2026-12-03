@@ -4,10 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://04hr0cxg08ax" path="res://resources/foreground.tscn" id="3_ltquq"]
 [ext_resource type="PackedScene" uid="uid://dj8t8ndp3nmok" path="res://resources/lb_cave_parallax_bg.tscn" id="3_tmgjc"]
 [ext_resource type="PackedScene" uid="uid://juqfoaqyrd4h" path="res://resources/LightParticles.tscn" id="4_ltquq"]
-[ext_resource type="PackedScene" uid="uid://dydxgn8yy1m32" path="res://resources/BlackBars.tscn" id="5_lw5iv"]
+[ext_resource type="PackedScene" uid="uid://dydxgn8yy1m32" path="res://resources/All Else/Graphics/BlackBars.tscn" id="5_lw5iv"]
 [ext_resource type="Script" uid="uid://c3emvfxwbtxu" path="res://scripts/livesRender.gd" id="6_qus2g"]
-[ext_resource type="PackedScene" uid="uid://cit6wt4v1wbp3" path="res://resources/candle.tscn" id="7_6to71"]
-[ext_resource type="PackedScene" uid="uid://buof64syrrd5f" path="res://resources/Enemies/SlimeEnemy.tscn" id="8_723et"]
+[ext_resource type="PackedScene" uid="uid://cit6wt4v1wbp3" path="res://resources/All Else/Graphics/candle.tscn" id="7_6to71"]
+[ext_resource type="PackedScene" uid="uid://buof64syrrd5f" path="res://resources/Game/Enemies/SlimeEnemy.tscn" id="8_723et"]
 
 [sub_resource type="Environment" id="Environment_i3pu7"]
 background_mode = 3
