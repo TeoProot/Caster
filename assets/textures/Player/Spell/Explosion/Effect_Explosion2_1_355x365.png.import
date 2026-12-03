@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5mtxrwaxfmyd"
-path="res://.godot/imported/spritesheet.png-7cab07d1913cb57a9690afd205fffaf5.ctex"
+uid="uid://biavsp57yxxup"
+path="res://.godot/imported/Effect_Explosion2_1_355x365.png-7ba454e5cb4d0076c7e603530d028acb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/Explosion/spritesheet.png"
-dest_files=["res://.godot/imported/spritesheet.png-7cab07d1913cb57a9690afd205fffaf5.ctex"]
+source_file="res://assets/textures/Player/Spell/Explosion/Effect_Explosion2_1_355x365.png"
+dest_files=["res://.godot/imported/Effect_Explosion2_1_355x365.png-7ba454e5cb4d0076c7e603530d028acb.ctex"]
 
 [params]
 

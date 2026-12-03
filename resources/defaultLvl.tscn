@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://tng804tx3ll3"]
 
-[ext_resource type="PackedScene" uid="uid://bycdqoj8doefv" path="res://resources/player.tscn" id="1_wxd8s"]
+[ext_resource type="PackedScene" uid="uid://bycdqoj8doefv" path="res://resources/Game/Player/player.tscn" id="1_wxd8s"]
 [ext_resource type="PackedScene" uid="uid://dj8t8ndp3nmok" path="res://resources/lb_cave_parallax_bg.tscn" id="3_we14i"]
 [ext_resource type="PackedScene" uid="uid://04hr0cxg08ax" path="res://resources/foreground.tscn" id="3_yhk0u"]
 

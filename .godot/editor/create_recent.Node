@@ -1,7 +1,9 @@
+CollisionShape2D
+Sprite2D
+AnimatedSprite2D
 PhantomCamera2D
 PhantomCameraHost
 Camera2D
 Camera3D
 AnimationPlayer
-Sprite2D
 CharacterBody2D

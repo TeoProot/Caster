@@ -12,7 +12,7 @@ extends Area2D
 
 @export_flags_2d_physics var wall_mask = 1
 
-var explosion_scene = preload("res://resources/explosion.tscn")
+var explosion_scene = preload("res://resources/Game/Player/explosion.tscn")
 
 var direction = Vector2.RIGHT
 

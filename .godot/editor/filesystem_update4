@@ -2,3 +2,9 @@ res://resources/All Else/Graphics/BlackBars.tscn
 res://addons/phantom_camera/themes/theme.tres
 res://scripts/blackBars.gd
 res://resources/spell.tscn
+res://resources/player.tscn
+res://scenes/Lvl0.tscn
+res://resources/Game/Player/hat.tscn
+res://scripts/player.gd
+res://scripts/spell.gd
+res://resources/Game/Player/player.tscn

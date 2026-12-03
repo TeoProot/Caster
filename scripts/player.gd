@@ -67,11 +67,16 @@ signal lives_changed(lives: int)
 @onready var hurtbox = $HurtHitBox
 @onready var slash_pivot = $Slash
 @onready var slash_hitbox = $Slash/SlashHitbox
-@onready var slash_shape = $Slash/SlashHitbox/ForwardShape
+@onready var slash_shapes = [
+	$Slash/SlashHitbox/ForwardShape,
+	$Slash/SlashHitbox/UpShape,
+	$Slash/SlashHitbox/DownShape
+	]
+@onready var slash_effect = $Slash/SlashEffect
 
 var standing_cshape = preload("res://resources/knight_standing_cshape.tres")
 var crouching_cshape = preload("res://resources/knight_crouching_cshape.tres")
-var spell_scene = preload("res://resources/spell.tscn") 
+var spell_scene = preload("res://resources/Game/Player/spell.tscn") 
 
 var is_crouching = false
 var stuck_under_object = false
@@ -100,6 +105,7 @@ var lives = 0:
 		lives = clampi(value, 0, max_lives)
 		lives_changed.emit(lives)
 
+enum SlashTypes { FORWARD, UP, DOWN }
 enum Action { NONE, SLASH, CHARGE, CAST, DASH }
 var action = Action.NONE
 
@@ -111,10 +117,12 @@ var combo_timer = 0.0
 var slash_buffered = false
 var currentSlashDamage = 1.0
 
+var hitstop_left = 0.0
+
 func _ready():
 	lives = max_lives
 	add_to_group("player")
-	slash_shape.disabled = true
+	slash_effect.visible = false
 
 func _process(_delta):
 	var show_aim = can_shoot and charges > 0 and Input.is_action_pressed("shoot")
@@ -130,6 +138,11 @@ func _physics_process(delta):
 		velocity.x = move_toward(velocity.x, 0, 10)
 		move_and_slide()
 		return
+	
+	if hitstop_left > 0.0:
+		hitstop_left -= delta
+		if hitstop_left <= 0.0:
+			ap.speed_scale = 1.0
 	
 	update_action(delta)
 	
@@ -487,12 +500,16 @@ func _on_slash_hitbox_area_entered(area):
 		target.take_damage(currentSlashDamage, global_position)
 
 func cancel_action():
-	slash_shape.set_deferred("disabled", true)
+	disable_slash_hitbox()
 	action = Action.NONE
 	slash_buffered = false
 	combo_timer = 0.0
 	Engine.time_scale = 1
 	ap.speed_scale = 1.0
+
+func disable_slash_hitbox():
+	for shape in slash_shapes:
+		shape.set_deferred("disabled", true)
 
 func _exit_tree() -> void:
 	Engine.time_scale = 1.0

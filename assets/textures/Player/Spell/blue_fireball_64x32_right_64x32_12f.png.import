@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://biavsp57yxxup"
-path="res://.godot/imported/Effect_Explosion2_1_355x365.png-b8858b5a3d6967e16892c24340056049.ctex"
+uid="uid://dyjbubdn214rx"
+path="res://.godot/imported/blue_fireball_64x32_right_64x32_12f.png-0da90a6b5a049cd6d756737616efebab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/Explosion/Effect_Explosion2_1_355x365.png"
-dest_files=["res://.godot/imported/Effect_Explosion2_1_355x365.png-b8858b5a3d6967e16892c24340056049.ctex"]
+source_file="res://assets/textures/Player/Spell/blue_fireball_64x32_right_64x32_12f.png"
+dest_files=["res://.godot/imported/blue_fireball_64x32_right_64x32_12f.png-0da90a6b5a049cd6d756737616efebab.ctex"]
 
 [params]
 

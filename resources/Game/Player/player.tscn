@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="11_o13wx"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="12_b4ru7"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="13_1smv8"]
+[ext_resource type="PackedScene" uid="uid://bq21scujbbrhq" path="res://resources/Game/Player/hat.tscn" id="14_pocct"]
 
 [sub_resource type="Animation" id="Animation_tuyoq"]
 length = 0.001
@@ -99,6 +100,42 @@ tracks/6/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Slash/SlashHitbox/UpShape:disabled")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Slash/SlashEffect:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(25, -22)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Slash/SlashEffect:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
 }
 
 [sub_resource type="Animation" id="Animation_y4r1p"]
@@ -421,7 +458,7 @@ tracks/3/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_4fqho"]
-resource_name = "slash_1"
+resource_name = "slash_forward"
 length = 0.3
 step = 0.05
 tracks/0/type = "value"
@@ -508,6 +545,143 @@ tracks/6/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Slash/SlashEffect:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(25, -22)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Slash/SlashEffect:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_pocct"]
+resource_name = "slash_up"
+length = 0.3
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_fjrip")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Slash/SlashEffect:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.049999997, 0.099999994, 0.15, 0.19999999),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Slash/SlashEffect:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.24999999),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Slash/SlashHitbox/UpShape:disabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.19999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Slash/SlashEffect:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.000003, -52.000004)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Slash/SlashEffect:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.5707964]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_y4r1p"]
 _data = {
@@ -518,7 +692,8 @@ _data = {
 &"idle": SubResource("Animation_fjrip"),
 &"jump": SubResource("Animation_smehm"),
 &"run": SubResource("Animation_ur7pv"),
-&"slash_1": SubResource("Animation_4fqho")
+&"slash_forward": SubResource("Animation_4fqho"),
+&"slash_up": SubResource("Animation_pocct")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pu7"]
@@ -526,6 +701,12 @@ size = Vector2(16, 36)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4fqho"]
 size = Vector2(24, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cgngt"]
+size = Vector2(24, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mk8x8"]
+size = Vector2(24, 24)
 
 [sub_resource type="Resource" id="Resource_104dm"]
 script = ExtResource("13_1smv8")
@@ -589,6 +770,15 @@ position = Vector2(20, -18)
 shape = SubResource("RectangleShape2D_4fqho")
 disabled = true
 
+[node name="UpShape" type="CollisionShape2D" parent="Slash/SlashHitbox" unique_id=1135155105]
+position = Vector2(0, -48)
+shape = SubResource("RectangleShape2D_cgngt")
+disabled = true
+
+[node name="DownShape" type="CollisionShape2D" parent="Slash/SlashHitbox" unique_id=987895070]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_mk8x8")
+
 [node name="SlashEffect" type="Sprite2D" parent="Slash" unique_id=1185788873]
 position = Vector2(25, -22)
 scale = Vector2(0.8, 0.8)
@@ -597,10 +787,14 @@ hframes = 5
 vframes = 2
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1378370233]
+physics_interpolation_mode = 1
 top_level = true
-position = Vector2(-4, -36)
+position = Vector2(0, -36)
 zoom = Vector2(0.8, 0.8)
 limit_enabled = false
+limit_left = -200
+limit_bottom = 100
+editor_draw_limits = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera2D" unique_id=259516158]
 process_priority = 300
@@ -622,6 +816,9 @@ draw_limits = true
 limit_left = -200
 limit_bottom = 100
 metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
+
+[node name="Hat" parent="." unique_id=1812969623 instance=ExtResource("14_pocct")]
+position = Vector2(0, -41)
 
 [connection signal="timeout" from="CoyoteTimer" to="." method="_on_coyote_timer_timeout"]
 [connection signal="timeout" from="JumpBufferTimer" to="." method="_on_jump_buffer_timer_timeout"]
