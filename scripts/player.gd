@@ -55,6 +55,8 @@ signal lives_changed(lives: int)
 @export var maxChainSlash = 3
 @export var combo_window = 0.3
 @export var comboMultipliers: Array[float] = [1.0, 1.0, 1.2]
+@export var hitstop_time: float = 0.05
+@export var pogo_force = 400
 
 @onready var ap = $AnimationPlayer
 @onready var sprite = $Sprite2D
@@ -116,6 +118,7 @@ var slashIndex = 0
 var combo_timer = 0.0
 var slash_buffered = false
 var currentSlashDamage = 1.0
+var slash_kind = SlashTypes.FORWARD
 
 var hitstop_left = 0.0
 
@@ -123,6 +126,7 @@ func _ready():
 	lives = max_lives
 	add_to_group("player")
 	slash_effect.visible = false
+	disable_slash_hitbox()
 
 func _process(_delta):
 	var show_aim = can_shoot and charges > 0 and Input.is_action_pressed("shoot")
@@ -199,8 +203,7 @@ func _physics_process(delta):
 	if horizontal_direction != 0 and action != Action.SLASH:
 		switch_direction(horizontal_direction)
 
-	# --- Crouch ---
-	if Input.is_action_just_pressed("crouch"):
+	if Input.is_action_just_pressed("crouch") and is_on_floor():
 		crouch()
 	elif Input.is_action_just_released("crouch"):
 		if above_head_is_empty():
@@ -441,6 +444,21 @@ func stand():
 	cshape.shape = standing_cshape
 	cshape.position.y = -18
 
+func choose_slash_type() -> SlashTypes:
+	if Input.is_action_pressed("lookUp"):
+		return SlashTypes.UP
+	if !is_on_floor() and !can_coyote_jump and Input.is_action_pressed("crouch"):
+		return SlashTypes.DOWN
+	return SlashTypes.FORWARD
+
+func slash_animation_name() -> String:
+	match slash_kind:
+		SlashTypes.UP:
+			return "slash_up"
+		SlashTypes.DOWN:
+			return "slash_down"
+	return "slash_forward"
+
 func try_slash():
 	if !GameState.has_ability(Abilities.Ability.SLASH):
 		return
@@ -455,8 +473,9 @@ func start_slash():
 	action = Action.SLASH
 	already_hit.clear()
 	slash_buffered = false
+	slash_kind = choose_slash_type()
 	
-	if combo_timer > 0.0:
+	if slash_kind == SlashTypes.FORWARD and combo_timer > 0.0:
 		slashIndex = (slashIndex + 1) % maxChainSlash
 	else:
 		slashIndex = 0
@@ -468,10 +487,11 @@ func start_slash():
 	if h != 0:
 		switch_direction(h)
 	slash_pivot.scale.x = -1 if sprite.flip_h else 1
-
-	if ap.has_animation("slash_1"):
+	
+	var anim := slash_animation_name()
+	if ap.has_animation(anim):
 		ap.stop()
-		ap.play("slash_1")
+		ap.play(anim)
 		action_time_left = 0.3
 
 func get_combo_multi() -> float:
@@ -496,8 +516,28 @@ func _on_slash_hitbox_area_entered(area):
 	if target in already_hit:
 		return
 	already_hit.append(target)
+	
+	var hit_something = false
 	if target.has_method("take_damage"):
 		target.take_damage(currentSlashDamage, global_position)
+		hit_something = true
+	if area.is_in_group("pogoable") or target.is_in_group("pogoable"):
+		hit_something = true
+	if !hit_something:
+		return
+	
+	start_hitstop(hitstop_time)
+	if slash_kind == SlashTypes.DOWN:
+		pogo()
+
+func start_hitstop(duration: float):
+	hitstop_left = max(hitstop_time, duration)
+	ap.speed_scale = 0.0
+
+func pogo():
+	velocity.y = -pogo_force
+	is_jumping = false
+	can_coyote_jump = false
 
 func cancel_action():
 	disable_slash_hitbox()

@@ -5,6 +5,8 @@ extends CharacterBody2D
 
 @onready var hitbox := $HitBox
 
+@onready var ap = $AnimatedSprite2D
+
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += get_gravity().y * delta
@@ -22,4 +24,6 @@ func take_damage(amount, fromPosition): #fromPosition might be used in the futur
 	await get_tree().create_timer(0.1).timeout
 	modulate = Color.WHITE
 	if health <= 0:
+		ap.play("Death")
+		await ap.animation_finished
 		queue_free()

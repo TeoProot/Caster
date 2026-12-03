@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d3mifv8lg1qv7"]
 
+[ext_resource type="Script" uid="uid://cyqjpc4xcw476" path="res://scripts/skeleton_enemy.gd" id="1_46s72"]
 [ext_resource type="Texture2D" uid="uid://bmtbhgyxh81p1" path="res://assets/textures/Enemies/Skeleton/Skeleton Walk.png" id="1_wtn4a"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_02kp5"]
@@ -66,6 +67,7 @@ _data = {
 }
 
 [node name="SkeletonEnemy" type="CharacterBody2D" unique_id=108251938]
+script = ExtResource("1_46s72")
 
 [node name="Skeleton" type="Sprite2D" parent="." unique_id=1161399400]
 position = Vector2(0, -33.12628)

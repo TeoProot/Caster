@@ -3,6 +3,30 @@
 [ext_resource type="Script" uid="uid://vo1jd2iw1rxi" path="res://scripts/slimeEnemy.gd" id="1_q5wxx"]
 [ext_resource type="Texture2D" uid="uid://ct7oyr3wl7150" path="res://assets/textures/Enemies/Slime/slime-Sheet.png" id="2_q5wxx"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgy6d"]
+atlas = ExtResource("2_q5wxx")
+region = Rect2(0, 50, 32, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pnpp3"]
+atlas = ExtResource("2_q5wxx")
+region = Rect2(32, 50, 32, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0tkf"]
+atlas = ExtResource("2_q5wxx")
+region = Rect2(64, 50, 32, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18sx7"]
+atlas = ExtResource("2_q5wxx")
+region = Rect2(96, 50, 32, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2gvq"]
+atlas = ExtResource("2_q5wxx")
+region = Rect2(128, 50, 32, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_27rlv"]
+atlas = ExtResource("2_q5wxx")
+region = Rect2(160, 50, 32, 25)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_m6lkj"]
 atlas = ExtResource("2_q5wxx")
 region = Rect2(0, 0, 32, 25)
@@ -21,6 +45,29 @@ region = Rect2(96, 0, 32, 25)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mk8x8"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgy6d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pnpp3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0tkf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18sx7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k2gvq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_27rlv")
+}],
+"loop": 0,
+"name": &"Death",
+"speed": 12.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_m6lkj")
@@ -52,9 +99,8 @@ script = ExtResource("1_q5wxx")
 position = Vector2(0, -24.126282)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_mk8x8")
-animation = &"Idle"
+animation = &"Death"
 autoplay = "Idle"
-frame_progress = 0.6502136
 
 [node name="HitBox" type="Area2D" parent="." unique_id=1015714447]
 collision_layer = 4
