@@ -1,11 +1,21 @@
 extends CharacterBody2D
 
+@export var hitSound: AudioStream
 @export var health: float = 5.0
 @export var dmg: int = 1;
 
 @onready var hitbox := $HitBox
-
 @onready var ap = $AnimatedSprite2D
+
+func play_sound(stream: AudioStream):
+	if stream == null:
+		return
+	var p := AudioStreamPlayer2D.new()
+	p.stream = stream
+	p.global_position = global_position
+	p.finished.connect(p.queue_free)
+	get_tree().current_scene.add_child(p)
+	p.play()
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -19,11 +29,13 @@ func dmgTouchingPlayer():
 			body.take_hit(dmg, global_position)
 
 func take_damage(amount, fromPosition): #fromPosition might be used in the future, idk
+	play_sound(hitSound)
 	health -= amount
 	modulate = Color(1, 0.4, 0.4)
 	await get_tree().create_timer(0.1).timeout
 	modulate = Color.WHITE
 	if health <= 0:
+		hitbox.get_child(0).set_deferred("disabled", true)
 		ap.play("Death")
 		await ap.animation_finished
 		queue_free()

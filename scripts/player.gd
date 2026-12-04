@@ -531,7 +531,10 @@ func _on_slash_hitbox_area_entered(area):
 		pogo()
 
 func start_hitstop(duration: float):
-	hitstop_left = max(hitstop_time, duration)
+	var new_left = max(hitstop_time, duration)
+	if action == Action.SLASH:
+		action_time_left += maxf(new_left - hitstop_left, 0.0)
+	hitstop_left = new_left
 	ap.speed_scale = 0.0
 
 func pogo():
@@ -540,6 +543,8 @@ func pogo():
 	can_coyote_jump = false
 
 func cancel_action():
+	if ap.current_animation.begins_with("slash"):
+		ap.seek(ap.current_animation_length, true)
 	disable_slash_hitbox()
 	action = Action.NONE
 	slash_buffered = false

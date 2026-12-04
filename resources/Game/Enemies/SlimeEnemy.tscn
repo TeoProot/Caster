@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://buof64syrrd5f"]
 
 [ext_resource type="Script" uid="uid://vo1jd2iw1rxi" path="res://scripts/slimeEnemy.gd" id="1_q5wxx"]
+[ext_resource type="AudioStream" uid="uid://c0ohjg8amyq4r" path="res://assets/Sound/Effects/SlimeHit.mp3" id="2_pnpp3"]
 [ext_resource type="Texture2D" uid="uid://ct7oyr3wl7150" path="res://assets/textures/Enemies/Slime/slime-Sheet.png" id="2_q5wxx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cgy6d"]
@@ -94,9 +95,10 @@ scale = Vector2(0.49738288, 0.49738288)
 collision_layer = 4
 collision_mask = 10
 script = ExtResource("1_q5wxx")
+hitSound = ExtResource("2_pnpp3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1797677231]
-position = Vector2(0, -24.126282)
+position = Vector2(0, -23)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_mk8x8")
 animation = &"Death"

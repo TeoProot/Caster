@@ -5,3 +5,4 @@ res://resources/Game/Player/player.tscn
 res://scripts/player.gd
 res://resources/Game/Enemies/skeletonEnemy.tscn
 res://scripts/skeleton_enemy.gd
+res://scenes/Lvl0.tscn
