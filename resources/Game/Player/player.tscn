@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="11_o13wx"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="12_b4ru7"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="13_1smv8"]
+[ext_resource type="Script" uid="uid://d0oq3t30lsr6c" path="res://scripts/camera_beheavior.gd" id="14_jaul4"]
 [ext_resource type="PackedScene" uid="uid://bq21scujbbrhq" path="res://resources/Game/Player/hat.tscn" id="14_pocct"]
 
 [sub_resource type="Animation" id="Animation_tuyoq"]
@@ -564,7 +565,7 @@ tracks/7/path = NodePath("Slash/SlashHitbox/DownShape:disabled")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.25),
+"times": PackedFloat32Array(0, 0.025, 0.275),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, false, true]
@@ -617,7 +618,7 @@ tracks/3/path = NodePath("Slash/SlashHitbox/ForwardShape:disabled")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.25),
+"times": PackedFloat32Array(0, 0.025, 0.275),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, false, true]
@@ -742,7 +743,7 @@ tracks/5/path = NodePath("Slash/SlashHitbox/UpShape:disabled")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.25),
+"times": PackedFloat32Array(0, 0.025, 0.225),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, false, true]
@@ -908,6 +909,9 @@ draw_limits = true
 limit_left = -200
 limit_bottom = 100
 metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
+
+[node name="Node" type="Node" parent="PhantomCamera2D" unique_id=1218378900]
+script = ExtResource("14_jaul4")
 
 [node name="Hat" parent="." unique_id=1812969623 instance=ExtResource("14_pocct")]
 position = Vector2(0, -41)

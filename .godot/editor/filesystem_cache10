@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1796417874
+::res://::1796515691
 icon.svg::CompressedTexture2D::3289145199531581273::1794439782::1796160081::1::::<><><>0<>0<>343fad0238424d9b3d883a3f6e2cfecd<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 ::res://addons/::1796256343
 ::res://addons/godot_super-wakatime/::1794759582
@@ -153,11 +153,11 @@ phantom_camera_noise_2d.gd::GDScript::7746826514819894941::1796256347::0::1::::P
 phantom_camera_noise_3d.gd::GDScript::6187281538235516492::1796256347::0::1::::PhantomCameraNoise3D<>Resource<>res://addons/phantom_camera/icons/phantom_camera_noise_resource.svg<>0<>1<><>::
 tween_director_resource.gd::GDScript::1896363988711138719::1796256347::0::1::::TweenDirectorResource<>Resource<>res://addons/phantom_camera/icons/phantom_camera_tween_director_resource.svg<>0<>1<><>::
 tween_resource.gd::GDScript::2358266811638875852::1796256347::0::1::::PhantomCameraTween<>Resource<>res://addons/phantom_camera/icons/phantom_camera_tween.svg<>0<>0<><>::
-::res://addons/phantom_camera/themes/::1796330871
+::res://addons/phantom_camera/themes/::1796419725
 button_focus.tres::StyleBoxFlat::1106322926052085743::1796256347::0::1::::<><><>0<>0<><>::
 button_hover.tres::StyleBoxFlat::2151354179275418664::1796256347::0::1::::<><><>0<>0<><>::
 button_normal.tres::StyleBoxFlat::2549607310371774247::1796256347::0::1::::<><><>0<>0<><>::
-theme.tres::Theme::2909626652912860453::1796330871::0::1::::<><><>0<>0<><>::uid://dve7mgsjik4dg::::res://addons/phantom_camera/fonts/Nunito-Regular.ttf<>uid://5weqvkjsfso3::::res://addons/phantom_camera/themes/button_hover.tres<>uid://bclbwo3xrdat0::::res://addons/phantom_camera/themes/button_normal.tres
+theme.tres::Theme::2909626652912860453::1796419725::0::1::::<><><>0<>0<><>::uid://dve7mgsjik4dg::::res://addons/phantom_camera/fonts/Nunito-Regular.ttf<>uid://5weqvkjsfso3::::res://addons/phantom_camera/themes/button_hover.tres<>uid://bclbwo3xrdat0::::res://addons/phantom_camera/themes/button_normal.tres
 ::res://assets/::1795467920
 ::res://assets/Sound/::1796349780
 ::res://assets/Sound/Background/::1795467985
@@ -210,13 +210,13 @@ Candle.png::CompressedTexture2D::6338885818627812229::1795398307::1796088044::1:
 Candle_Top.png::CompressedTexture2D::2429389846532411886::1795396746::1796088044::1::::<><><>0<>0<>9beec1ed5d615663e1696b4c8126776d<>res://.godot/imported/Candle_Top.png-d90c98e8b615466bf79e193de83d8950.ctex::
 flames-ezgif.com-gif-to-sprite-converter (1).png::CompressedTexture2D::7945137565943787075::1795397935::1796088044::1::::<><><>0<>0<>707f12aa69ef428dc8494cad84431ea9<>res://.godot/imported/flames-ezgif.com-gif-to-sprite-converter (1).png-5dc6a68207cf171f506da903624a0578.ctex::
 New Piskel (1).png::CompressedTexture2D::7767009949627272951::1795401383::1796088044::1::::<><><>0<>0<>1ecd204af2a0b1bf9861dcdfd857c046<>res://.godot/imported/New Piskel (1).png-7cfb8161c98ce03a0a871775874c9861.ctex::
-::res://resources/::1796261834
+::res://resources/::1796419869
 defaultLvl.tscn::PackedScene::1360849531859056814::1796261823::0::1::::<><><>0<>0<><>::uid://bycdqoj8doefv::::res://resources/Game/Player/player.tscn<>uid://dj8t8ndp3nmok::::res://resources/lb_cave_parallax_bg.tscn<>uid://04hr0cxg08ax::::res://resources/foreground.tscn
 default_tileset.tres::TileSet::1426881693355513998::1794866547::0::1::::<><><>0<>0<><>::uid://bc21lt6uru5fm::::res://assets/textures/Tileset/Tileset.png
 devAbilities.tres::Resource/Abilities::4569427790858876773::1795553778::0::1::::<><><>0<>0<><>::uid://4skqbf0j75q3::::res://scripts/abilitiesSave.gd
 Fog.gdshader::Shader::1118904731886535966::1796087674::0::1::::<><><>0<>0<><>::
 Fog.tscn::PackedScene::4659673724835704337::1794528856::0::1::::<><><>0<>0<><>::uid://p7agyi8dmq6q::::res://resources/Fog.gdshader
-foreground.tscn::PackedScene::1815044740491707555::1796074472::0::1::::<><><>0<>0<><>::uid://dalcu0dbljqc5::::res://assets/textures/Tileset/mk_16_16_nature_tileset.png<>uid://dlwa2gb2sqwtr::::res://scripts/foreground.gd
+foreground.tscn::PackedScene::1815044740491707555::1796419869::0::1::::<><><>0<>0<><>::uid://dalcu0dbljqc5::::res://assets/textures/Tileset/mk_16_16_nature_tileset.png<>uid://dlwa2gb2sqwtr::::res://scripts/foreground.gd
 knight_crouching_cshape.tres::RectangleShape2D::4866679329762250063::1794590632::0::1::::<><><>0<>0<><>::
 knight_standing_cshape.tres::RectangleShape2D::1114357203507947367::1795035110::0::1::::<><><>0<>0<><>::
 lb_cave_parallax_bg.tscn::PackedScene::7860299351924430814::1794866570::0::1::::<><><>0<>0<><>::uid://2t8trx78dt7e::::res://assets/textures/Backgrounds/1.png<>uid://cudi6eg4hejfo::::res://assets/textures/Backgrounds/2.png<>uid://dstp0y45els4v::::res://assets/textures/Backgrounds/3fx.png<>uid://dhbog11x8guc8::::res://assets/textures/Backgrounds/4.png<>uid://dp5t2euascvsv::::res://assets/textures/Backgrounds/5.png<>uid://cg155mhqqpi6j::::res://assets/textures/Backgrounds/6fx.png<>uid://brcpooq04jiv7::::res://assets/textures/Backgrounds/7.png<>uid://hc6tba2d55yd::::res://assets/textures/Backgrounds/8fx.png<>uid://drenab3j1o7nj::::res://assets/textures/Backgrounds/9.png
@@ -228,26 +228,28 @@ BlackBars.tscn::PackedScene::8851395372156974355::1796258122::0::1::::<><><>0<>0
 candle.tscn::PackedScene::5375497851792000846::1796071720::0::1::::<><><>0<>0<><>::uid://bau2xwnce6lh3::::res://assets/textures/UI/Candle/Candle_Top.png<>uid://dlgxiwxcbmpih::::res://assets/textures/UI/Candle/flames-ezgif.com-gif-to-sprite-converter (1).png<>uid://cwkur17f8l4h2::::res://assets/textures/UI/Candle/Candle.png
 ::res://resources/All Else/UI/::1796254936
 ::res://resources/Game/::1796261812
-::res://resources/Game/Enemies/::1796351743
+::res://resources/Game/Enemies/::1796515250
 skeletonEnemy.tscn::PackedScene::9149818025382331002::1796332669::0::1::::<><><>0<>0<><>::uid://cyqjpc4xcw476::::res://scripts/skeleton_enemy.gd<>uid://bmtbhgyxh81p1::::res://assets/textures/Enemies/Skeleton/Skeleton Walk.png
-SlimeEnemy.tscn::PackedScene::3819459341682943909::1796351743::0::1::::<><><>0<>0<><>::uid://vo1jd2iw1rxi::::res://scripts/slimeEnemy.gd<>uid://c0ohjg8amyq4r::::res://assets/Sound/Effects/SlimeHit.mp3<>uid://ct7oyr3wl7150::::res://assets/textures/Enemies/Slime/slime-Sheet.png
-::res://resources/Game/Player/::1796417654
+SlimeEnemy.tscn::PackedScene::3819459341682943909::1796515250::0::1::::<><><>0<>0<><>::uid://vo1jd2iw1rxi::::res://scripts/slimeEnemy.gd<>uid://c0ohjg8amyq4r::::res://assets/Sound/Effects/SlimeHit.mp3<>uid://ct7oyr3wl7150::::res://assets/textures/Enemies/Slime/slime-Sheet.png
+::res://resources/Game/Player/::1796511170
 explosion.tscn::PackedScene::2917812474858004110::1796260848::0::1::::<><><>0<>0<><>::uid://biavsp57yxxup::::res://assets/textures/Player/Spell/Explosion/Effect_Explosion2_1_355x365.png
 hat.tscn::PackedScene::3566791303716552314::1796262935::0::1::::<><><>0<>0<><>::
-player.tscn::PackedScene::4075293160928850383::1796417654::0::1::::<><><>0<>0<><>::uid://db5l0lqy2gmpb::::res://scripts/player.gd<>uid://bpuc45e1oskng::::res://assets/textures/Player/Main/_Idle.png<>uid://dvmf411fim2y6::::res://assets/textures/Player/Main/_Jump.png<>uid://ckbv80dbrgnkg::::res://assets/textures/Player/Main/_Crouch.png<>uid://6hsljkdkvew5::::res://assets/textures/Player/Main/_Fall.png<>uid://p42khgiwu8c6::::res://resources/knight_standing_cshape.tres<>uid://i5a8bwo2qbmi::::res://assets/textures/Player/Main/_Run.png<>uid://5iokwjcd0vil::::res://assets/textures/Player/Main/_CrouchWalk.png<>uid://b8ssyjh0vsnvd::::res://scripts/hurt_hit_box.gd<>uid://chmok286x6fl1::::res://assets/textures/Player/Slash/sprite-sheet.png<>uid://bd046eokvcnu2::::res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd<>uid://bhexx6mj1xv3q::::res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd<>uid://8umksf8e80fw::::res://addons/phantom_camera/scripts/resources/tween_resource.gd<>uid://bq21scujbbrhq::::res://resources/Game/Player/hat.tscn
+player.tscn::PackedScene::4075293160928850383::1796511170::0::1::::<><><>0<>0<><>::uid://db5l0lqy2gmpb::::res://scripts/player.gd<>uid://bpuc45e1oskng::::res://assets/textures/Player/Main/_Idle.png<>uid://dvmf411fim2y6::::res://assets/textures/Player/Main/_Jump.png<>uid://ckbv80dbrgnkg::::res://assets/textures/Player/Main/_Crouch.png<>uid://6hsljkdkvew5::::res://assets/textures/Player/Main/_Fall.png<>uid://p42khgiwu8c6::::res://resources/knight_standing_cshape.tres<>uid://i5a8bwo2qbmi::::res://assets/textures/Player/Main/_Run.png<>uid://5iokwjcd0vil::::res://assets/textures/Player/Main/_CrouchWalk.png<>uid://b8ssyjh0vsnvd::::res://scripts/hurt_hit_box.gd<>uid://chmok286x6fl1::::res://assets/textures/Player/Slash/sprite-sheet.png<>uid://bd046eokvcnu2::::res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd<>uid://bhexx6mj1xv3q::::res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd<>uid://8umksf8e80fw::::res://addons/phantom_camera/scripts/resources/tween_resource.gd<>uid://d0oq3t30lsr6c::::res://scripts/camera_beheavior.gd<>uid://bq21scujbbrhq::::res://resources/Game/Player/hat.tscn
 spell.tscn::PackedScene::4319699749272466540::1796261082::0::1::::<><><>0<>0<><>::uid://drpdgl6afseru::::res://scripts/spell.gd<>uid://dyjbubdn214rx::::res://assets/textures/Player/Spell/blue_fireball_64x32_right_64x32_12f.png
-::res://scenes/::1796351516
+::res://scenes/::1796515678
 Intro.tscn::PackedScene::1488002433077738328::1794590632::0::1::::<><><>0<>0<><>::
-Lvl0.tscn::PackedScene::3948214302606946374::1796351516::0::1::::<><><>0<>0<><>::uid://bycdqoj8doefv::::res://resources/Game/Player/player.tscn<>uid://04hr0cxg08ax::::res://resources/foreground.tscn<>uid://dj8t8ndp3nmok::::res://resources/lb_cave_parallax_bg.tscn<>uid://juqfoaqyrd4h::::res://resources/LightParticles.tscn<>uid://dydxgn8yy1m32::::res://resources/All Else/Graphics/BlackBars.tscn<>uid://c3emvfxwbtxu::::res://scripts/livesRender.gd<>uid://cit6wt4v1wbp3::::res://resources/All Else/Graphics/candle.tscn<>uid://buof64syrrd5f::::res://resources/Game/Enemies/SlimeEnemy.tscn
+Lvl0.tscn::PackedScene::3948214302606946374::1796515678::0::1::::<><><>0<>0<><>::uid://bycdqoj8doefv::::res://resources/Game/Player/player.tscn<>uid://04hr0cxg08ax::::res://resources/foreground.tscn<>uid://dj8t8ndp3nmok::::res://resources/lb_cave_parallax_bg.tscn<>uid://juqfoaqyrd4h::::res://resources/LightParticles.tscn<>uid://dydxgn8yy1m32::::res://resources/All Else/Graphics/BlackBars.tscn<>uid://c3emvfxwbtxu::::res://scripts/livesRender.gd<>uid://cit6wt4v1wbp3::::res://resources/All Else/Graphics/candle.tscn<>uid://buof64syrrd5f::::res://resources/Game/Enemies/SlimeEnemy.tscn
 main_menu.tscn::PackedScene::2290903201686028120::1794590632::0::1::::<><><>0<>0<><>::
-::res://scripts/::1796351743
+::res://scripts/::1796511141
 abilitiesSave.gd::GDScript::2073271069102735908::1795553093::0::1::::Abilities<>Resource<><>0<>0<><>::
 blackBars.gd::GDScript::4153326589856015155::1796258122::0::1::::<>CanvasLayer<><>0<>0<><>::
+camera_beheavior.gd::GDScript::8943906947050040004::1796511141::0::1::::<>Node<><>0<>0<><>::
 foreground.gd::GDScript::7976804176058777391::1796074478::0::1::::<>TileMapLayer<><>0<>0<><>::
 gameState.gd::GDScript::8523179255509060000::1795554484::0::1::::<>Node<><>0<>0<><>::
 hurt_hit_box.gd::GDScript::4740947572933213633::1795222612::0::1::::HurtHitBox<>Area2D<><>0<>0<><>::
 livesRender.gd::GDScript::198445673676514422::1795399490::0::1::::<>Node2D<><>0<>0<><>::
 player.gd::GDScript::7292095362707686031::1796351165::0::1::::<>CharacterBody2D<><>0<>0<><>::
+roomCamera.gd::GDScript::4335757583233464904::1796511141::0::1::::<>Area2D<><>0<>0<><>::
 skeleton_enemy.gd::GDScript::6490977049502022467::1796332669::0::1::::<>CharacterBody2D<><>0<>0<><>::
 slimeEnemy.gd::GDScript::1504461918586283850::1796351743::0::1::::<>CharacterBody2D<><>0<>0<><>::
 spell.gd::GDScript::8383631550631661958::1796263013::0::1::::<>Area2D<><>0<>0<><>::
