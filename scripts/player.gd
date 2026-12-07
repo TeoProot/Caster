@@ -75,6 +75,7 @@ signal lives_changed(lives: int)
 	$Slash/SlashHitbox/DownShape
 	]
 @onready var slash_effect = $Slash/SlashEffect
+@onready var camera_shaker: PhantomCameraNoiseEmitter2D = $CameraShake
 
 var standing_cshape = preload("res://resources/knight_standing_cshape.tres")
 var crouching_cshape = preload("res://resources/knight_crouching_cshape.tres")
@@ -137,16 +138,18 @@ func _process(_delta):
 		queue_redraw()
 
 func _physics_process(delta):
+	if hitstop_left > 0.0:
+		hitstop_left -= delta
+	if hitstop_left > 0.0:
+		return
+	hitstop_left = 0.0
+	ap.speed_scale = 1.0
+	
 	if dead or stunned:
 		velocity.y = velocity.y + gravity * delta
 		velocity.x = move_toward(velocity.x, 0, 10)
 		move_and_slide()
 		return
-	
-	if hitstop_left > 0.0:
-		hitstop_left -= delta
-		if hitstop_left <= 0.0:
-			ap.speed_scale = 1.0
 	
 	update_action(delta)
 	
@@ -521,6 +524,8 @@ func _on_slash_hitbox_area_entered(area):
 	if target.has_method("take_damage"):
 		target.take_damage(currentSlashDamage, global_position)
 		hit_something = true
+		camera_shaker.emit()
+		freeze_target(target, hitstop_time)
 	if area.is_in_group("pogoable") or target.is_in_group("pogoable"):
 		hit_something = true
 	if !hit_something:
@@ -531,11 +536,17 @@ func _on_slash_hitbox_area_entered(area):
 		pogo()
 
 func start_hitstop(duration: float):
-	var new_left = max(hitstop_time, duration)
-	if action == Action.SLASH:
-		action_time_left += maxf(new_left - hitstop_left, 0.0)
-	hitstop_left = new_left
+	hitstop_left = max(hitstop_left, duration)
 	ap.speed_scale = 0.0
+
+func freeze_target(target: Node, duration: float) -> void:
+	if not is_instance_valid(target):
+		return
+	var old_mode := target.process_mode
+	target.process_mode = Node.PROCESS_MODE_DISABLED
+	await get_tree().create_timer(duration, true, false, true).timeout
+	if is_instance_valid(target):
+		target.process_mode = old_mode
 
 func pogo():
 	velocity.y = -pogo_force
@@ -551,6 +562,7 @@ func cancel_action():
 	combo_timer = 0.0
 	Engine.time_scale = 1
 	ap.speed_scale = 1.0
+	hitstop_left = 0.0
 
 func disable_slash_hitbox():
 	for shape in slash_shapes:

@@ -22,6 +22,14 @@ func _physics_process(delta: float) -> void:
 		velocity.y += get_gravity().y * delta
 	move_and_slide()
 	dmgTouchingPlayer()
+	if health > 3:
+		modulate = Color(1.0, 0.0, 0.0, 1.0)
+	elif health > 2:
+		modulate = Color(0.0, 1.0, 0.0, 1.0)
+	elif health > 1:
+		modulate = Color(1.0, 0.0, 1.0, 1.0)
+	else:
+		modulate = Color(1.0, 1.0, 1.0, 1.0)
 
 func dmgTouchingPlayer():
 	for body in hitbox.get_overlapping_bodies():
@@ -31,7 +39,7 @@ func dmgTouchingPlayer():
 func take_damage(amount, fromPosition): #fromPosition might be used in the future, idk
 	play_sound(hitSound)
 	health -= amount
-	modulate = Color(1, 0.4, 0.4)
+	modulate = Color(1.0, 0.989, 0.984, 1.0)
 	await get_tree().create_timer(0.1).timeout
 	modulate = Color.WHITE
 	if health <= 0:

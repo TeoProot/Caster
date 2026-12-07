@@ -1,0 +1,4 @@
+res://resources/Game/Enemies/skeletonEnemy.tscn
+res://addons/phantom_camera/themes/theme.tres
+res://scripts/skeleton_enemy.gd
+res://scenes/Lvl0.tscn

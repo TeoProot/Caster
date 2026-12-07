@@ -67,7 +67,11 @@ _data = {
 }
 
 [node name="SkeletonEnemy" type="CharacterBody2D" unique_id=108251938]
+scale = Vector2(0.8, 0.8)
+collision_layer = 4
+collision_mask = 10
 script = ExtResource("1_46s72")
+speed = null
 
 [node name="Skeleton" type="Sprite2D" parent="." unique_id=1161399400]
 position = Vector2(0, -33.12628)

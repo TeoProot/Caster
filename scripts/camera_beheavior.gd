@@ -33,7 +33,14 @@ func _ready() -> void:
 		return
 	_pcam.follow_damping = true
 	_damp_y = damping_y_grounded
+	snap_to_target()
 
+func snap_to_target() -> void:
+	var target := _pcam.follow_target as Node2D
+	if target == null:
+		target = get_parent().get_parent().global_position
+	if target:
+		_pcam.global_position = target.global_position + base_offset
 
 func _physics_process(delta: float) -> void:
 	var body := _pcam.follow_target as CharacterBody2D

@@ -13,6 +13,7 @@ config_version=5
 config/name="2D Platformer"
 run/main_scene="uid://bwisroybxco8m"
 config/features=PackedStringArray("4.7", "Forward Plus")
+config/icon="uid://bm4j0gp13xyht"
 
 [autoload]
 

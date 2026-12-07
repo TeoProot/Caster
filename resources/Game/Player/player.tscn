@@ -15,6 +15,8 @@
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="13_1smv8"]
 [ext_resource type="Script" uid="uid://d0oq3t30lsr6c" path="res://scripts/camera_beheavior.gd" id="14_jaul4"]
 [ext_resource type="PackedScene" uid="uid://bq21scujbbrhq" path="res://resources/Game/Player/hat.tscn" id="14_pocct"]
+[ext_resource type="Script" uid="uid://bhd4nuiu23e7l" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_noise_emitter_2d.gd" id="16_cjsk5"]
+[ext_resource type="Script" uid="uid://dimvdouy8g0sv" path="res://addons/phantom_camera/scripts/resources/phantom_camera_noise_2d.gd" id="17_s8kgc"]
 
 [sub_resource type="Animation" id="Animation_tuyoq"]
 length = 0.001
@@ -802,6 +804,12 @@ size = Vector2(24, 24)
 [sub_resource type="Resource" id="Resource_104dm"]
 script = ExtResource("13_1smv8")
 
+[sub_resource type="Resource" id="Resource_i3pu7"]
+script = ExtResource("17_s8kgc")
+amplitude = 5.0
+noise_seed = 712
+metadata/_custom_type_script = "uid://dimvdouy8g0sv"
+
 [node name="Player" type="CharacterBody2D" unique_id=1664933005]
 collision_mask = 9
 script = ExtResource("1_g2els")
@@ -908,6 +916,7 @@ follow_damping = true
 draw_limits = true
 limit_left = -200
 limit_bottom = 100
+noise_emitter_layer = 1
 metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 
 [node name="Node" type="Node" parent="PhantomCamera2D" unique_id=1218378900]
@@ -915,6 +924,12 @@ script = ExtResource("14_jaul4")
 
 [node name="Hat" parent="." unique_id=1812969623 instance=ExtResource("14_pocct")]
 position = Vector2(0, -41)
+
+[node name="CameraShake" type="Node2D" parent="." unique_id=1215387319]
+script = ExtResource("16_cjsk5")
+noise = SubResource("Resource_i3pu7")
+decay_time = 0.35119903
+metadata/_custom_type_script = "uid://bhd4nuiu23e7l"
 
 [connection signal="timeout" from="CoyoteTimer" to="." method="_on_coyote_timer_timeout"]
 [connection signal="timeout" from="JumpBufferTimer" to="." method="_on_jump_buffer_timer_timeout"]
