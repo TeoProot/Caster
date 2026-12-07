@@ -1,19 +1,32 @@
 extends CharacterBody2D
 
 @export var speed: float = 50
+@export var dmg: float = 1
+@export var walker: bool = false
 
 @onready var hitbox = $HitBox
+@onready var ap = $AnimationPlayer
 
+var health = 3
 var direction: int = -1
 
+func _process(delta: float) -> void:
+	dmgTouchingPlayer()
+
 func _physics_process(delta: float) -> void:
+	if not is_on_floor():     
+		velocity.y += get_gravity().y * delta
+	move_and_slide()
+	if health <= 0:
+		return
+	if walker == false:
+		ap.play("Idle")
+		return
 	if is_on_wall():
 		direction *= -1
 	velocity.x = speed * direction
-	if not is_on_floor():
-		velocity.y += get_gravity().y * delta
-	move_and_slide()
 	$Skeleton.flip_h = direction == -1
+	ap.play("Walk")
 
 func dmgTouchingPlayer():
 	for body in hitbox.get_overlapping_bodies():
@@ -22,7 +35,8 @@ func dmgTouchingPlayer():
 
 func take_damage(amount, fromPosition): #fromPosition might be used in the future, idk
 	health -= amount
-	modulate = Color(1.0, 0.989, 0.984, 1.0)
+	print(health)
+	modulate = Color(1.0, 0.0, 0.0, 0.51)
 	await get_tree().create_timer(0.1).timeout
 	modulate = Color.WHITE
 	if health <= 0:

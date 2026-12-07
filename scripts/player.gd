@@ -43,7 +43,7 @@ signal lives_changed(lives: int)
 @export var dot_radius: float = 2.0
 
 @export_category("Melee")
-@export var slash_damage: float = 2.0
+@export var slash_damage: float = 1.0
 @export var slash_move_multiplier: float = 0.3
 
 @export_category("Health & Damage")

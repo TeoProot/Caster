@@ -52,6 +52,10 @@ environment = SubResource("Environment_i3pu7")
 
 [node name="Enemies" type="Node2D" parent="World" unique_id=1520823832]
 
+[node name="SkeletonEnemy" parent="World/Enemies" unique_id=108251938 instance=ExtResource("9_c4ktk")]
+position = Vector2(315, -95)
+walker = true
+
 [node name="DummyEnemy" parent="World/Enemies" unique_id=1639308590 instance=ExtResource("8_723et")]
 position = Vector2(175, -105)
 
@@ -75,6 +79,3 @@ script = ExtResource("6_qus2g")
 candle_scene = ExtResource("7_6to71")
 
 [node name="BlackBars" parent="UILayer" unique_id=611020824 groups=["black_bars"] instance=ExtResource("5_lw5iv")]
-
-[node name="SkeletonEnemy" parent="." unique_id=108251938 instance=ExtResource("9_c4ktk")]
-position = Vector2(315, -95)
