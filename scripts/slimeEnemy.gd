@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var hitSound: AudioStream
-@export var health: float = 5.0
+@export var health: float = 3.0
 @export var dmg: int = 1;
 
 @onready var hitbox := $HitBox

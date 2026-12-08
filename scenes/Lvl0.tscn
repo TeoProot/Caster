@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://bwisroybxco8m"]
 
 [ext_resource type="PackedScene" uid="uid://bycdqoj8doefv" path="res://resources/Game/Player/player.tscn" id="1_dqv10"]
+[ext_resource type="PackedScene" uid="uid://dnkl25i4a68bh" path="res://resources/Game/Backgrounds/jungle_background_parallax.tscn" id="2_hkrks"]
 [ext_resource type="PackedScene" uid="uid://04hr0cxg08ax" path="res://resources/foreground.tscn" id="3_ltquq"]
-[ext_resource type="PackedScene" uid="uid://dj8t8ndp3nmok" path="res://resources/lb_cave_parallax_bg.tscn" id="3_tmgjc"]
 [ext_resource type="PackedScene" uid="uid://juqfoaqyrd4h" path="res://resources/LightParticles.tscn" id="4_ltquq"]
 [ext_resource type="PackedScene" uid="uid://dydxgn8yy1m32" path="res://resources/All Else/Graphics/BlackBars.tscn" id="5_lw5iv"]
 [ext_resource type="Script" uid="uid://c3emvfxwbtxu" path="res://scripts/livesRender.gd" id="6_qus2g"]
@@ -19,24 +19,9 @@ fog_sun_scatter = 0.51
 
 [node name="Lvl0" type="Node2D" unique_id=1081615187]
 
-[node name="Player" parent="." unique_id=1664933005 instance=ExtResource("1_dqv10")]
-position = Vector2(438, -82)
-speed = 250.0
-acceleration = 1200.0
-apex_threshold = 100.0
-wall_jump_force = Vector2(300, 430)
-spell_blast_radius = 200.0
-aim_time_scale = 0.3
-max_lives = 5
-hitstop_time = 0.075
-
-[node name="SpawnMarker" type="Marker2D" parent="." unique_id=923380423]
-position = Vector2(0, -21)
-
 [node name="World" type="Node2D" parent="." unique_id=1982840399]
 
-[node name="ParallaxBackground" parent="World" unique_id=1072951107 instance=ExtResource("3_tmgjc")]
-position = Vector2(5000, -200)
+[node name="JungleBackgroundParallax" parent="World" unique_id=1755032097 instance=ExtResource("2_hkrks")]
 scale = Vector2(0.6, 0.6)
 
 [node name="TileMapLayers" type="Node2D" parent="World" unique_id=1570910789]
@@ -67,6 +52,20 @@ position = Vector2(139, -38)
 
 [node name="DummyEnemy8" parent="World/Enemies" unique_id=2124403417 instance=ExtResource("8_723et")]
 position = Vector2(223, -90)
+
+[node name="Player" parent="." unique_id=1664933005 instance=ExtResource("1_dqv10")]
+position = Vector2(438, -82)
+speed = 250.0
+acceleration = 1200.0
+apex_threshold = 100.0
+wall_jump_force = Vector2(300, 430)
+spell_blast_radius = 200.0
+aim_time_scale = 0.3
+max_lives = 5
+hitstop_time = 0.075
+
+[node name="SpawnMarker" type="Marker2D" parent="." unique_id=923380423]
+position = Vector2(0, -21)
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=652928531]
 

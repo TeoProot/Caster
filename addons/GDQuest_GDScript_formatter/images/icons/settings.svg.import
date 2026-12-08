@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drenab3j1o7nj"
-path="res://.godot/imported/9.png-bdda35b8a138477fa96982ce3f71485e.ctex"
+uid="uid://dp30pekmsn6tt"
+path="res://.godot/imported/settings.svg-62cf3e99083bed9344103ef46d33eb2a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/Backgrounds/9.png"
-dest_files=["res://.godot/imported/9.png-bdda35b8a138477fa96982ce3f71485e.ctex"]
+source_file="res://addons/GDQuest_GDScript_formatter/images/icons/settings.svg"
+dest_files=["res://.godot/imported/settings.svg-62cf3e99083bed9344103ef46d33eb2a.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=2.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

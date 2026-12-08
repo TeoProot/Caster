@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://dj8t8ndp3nmok"]
 
-[ext_resource type="Texture2D" uid="uid://2t8trx78dt7e" path="res://assets/textures/Backgrounds/1.png" id="1_tkve5"]
-[ext_resource type="Texture2D" uid="uid://cudi6eg4hejfo" path="res://assets/textures/Backgrounds/2.png" id="2_ldigj"]
-[ext_resource type="Texture2D" uid="uid://dstp0y45els4v" path="res://assets/textures/Backgrounds/3fx.png" id="3_ysfr8"]
-[ext_resource type="Texture2D" uid="uid://dhbog11x8guc8" path="res://assets/textures/Backgrounds/4.png" id="4_f1mt0"]
-[ext_resource type="Texture2D" uid="uid://dp5t2euascvsv" path="res://assets/textures/Backgrounds/5.png" id="5_b136j"]
-[ext_resource type="Texture2D" uid="uid://cg155mhqqpi6j" path="res://assets/textures/Backgrounds/6fx.png" id="6_1tev5"]
-[ext_resource type="Texture2D" uid="uid://brcpooq04jiv7" path="res://assets/textures/Backgrounds/7.png" id="7_fgycg"]
-[ext_resource type="Texture2D" uid="uid://hc6tba2d55yd" path="res://assets/textures/Backgrounds/8fx.png" id="8_o3owp"]
-[ext_resource type="Texture2D" uid="uid://drenab3j1o7nj" path="res://assets/textures/Backgrounds/9.png" id="9_vjeub"]
+[ext_resource type="Texture2D" uid="uid://2t8trx78dt7e" path="res://assets/textures/Backgrounds/BlueCave/1.png" id="1_tkve5"]
+[ext_resource type="Texture2D" uid="uid://cudi6eg4hejfo" path="res://assets/textures/Backgrounds/BlueCave/2.png" id="2_ldigj"]
+[ext_resource type="Texture2D" uid="uid://dstp0y45els4v" path="res://assets/textures/Backgrounds/BlueCave/3fx.png" id="3_ysfr8"]
+[ext_resource type="Texture2D" uid="uid://dhbog11x8guc8" path="res://assets/textures/Backgrounds/BlueCave/4.png" id="4_f1mt0"]
+[ext_resource type="Texture2D" uid="uid://dp5t2euascvsv" path="res://assets/textures/Backgrounds/BlueCave/5.png" id="5_b136j"]
+[ext_resource type="Texture2D" uid="uid://cg155mhqqpi6j" path="res://assets/textures/Backgrounds/BlueCave/6fx.png" id="6_1tev5"]
+[ext_resource type="Texture2D" uid="uid://brcpooq04jiv7" path="res://assets/textures/Backgrounds/BlueCave/7.png" id="7_fgycg"]
+[ext_resource type="Texture2D" uid="uid://hc6tba2d55yd" path="res://assets/textures/Backgrounds/BlueCave/8fx.png" id="8_o3owp"]
+[ext_resource type="Texture2D" uid="uid://drenab3j1o7nj" path="res://assets/textures/Backgrounds/BlueCave/9.png" id="9_vjeub"]
 
 [node name="ParallaxBackground" type="Node2D" unique_id=1072951107]
 z_index = -100

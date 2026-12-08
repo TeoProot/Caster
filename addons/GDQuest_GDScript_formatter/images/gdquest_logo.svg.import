@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dp5t2euascvsv"
-path="res://.godot/imported/5.png-b1be3f04de589eb1a63769d436e24827.ctex"
+uid="uid://cp5vhsg54dmt5"
+path="res://.godot/imported/gdquest_logo.svg-3d69df92bc1269a9cd56d21bfb4e3dfd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/Backgrounds/5.png"
-dest_files=["res://.godot/imported/5.png-b1be3f04de589eb1a63769d436e24827.ctex"]
+source_file="res://addons/GDQuest_GDScript_formatter/images/gdquest_logo.svg"
+dest_files=["res://.godot/imported/gdquest_logo.svg-3d69df92bc1269a9cd56d21bfb4e3dfd.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=2.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dnkl25i4a68bh"]
+
+[ext_resource type="Texture2D" uid="uid://t1vacyqc5ssf" path="res://assets/textures/Backgrounds/Jungle/j4.png" id="1_73qq1"]
+[ext_resource type="Texture2D" uid="uid://c8hoxj5h23wot" path="res://assets/textures/Backgrounds/Jungle/j3.png" id="2_nqwo0"]
+[ext_resource type="Texture2D" uid="uid://nj7xecmx874n" path="res://assets/textures/Backgrounds/Jungle/j2.png" id="3_giuin"]
+[ext_resource type="Texture2D" uid="uid://c1kapn4htroq" path="res://assets/textures/Backgrounds/Jungle/j1.png" id="4_k4lnm"]
+
+[node name="JungleBackgroundParallax" type="Node2D" unique_id=1755032097]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1757312820]
+scroll_scale = Vector2(0, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1875276859]
+texture = ExtResource("1_73qq1")
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1786786645]
+scroll_scale = Vector2(0.6, 0.6)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=730965025]
+texture = ExtResource("2_nqwo0")
+
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=82589103]
+scroll_scale = Vector2(0.7, 0.7)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=112410557]
+texture = ExtResource("3_giuin")
+
+[node name="Parallax2D4" type="Parallax2D" parent="." unique_id=1240230804]
+scroll_scale = Vector2(0.8, 0.8)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D4" unique_id=501131893]
+texture = ExtResource("4_k4lnm")

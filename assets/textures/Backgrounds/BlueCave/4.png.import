@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2t8trx78dt7e"
-path="res://.godot/imported/1.png-441c7fa218a53b150bc32135717e8090.ctex"
+uid="uid://dhbog11x8guc8"
+path="res://.godot/imported/4.png-e3240e0b7af7b08d2ec1a9bffd88c98b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/Backgrounds/1.png"
-dest_files=["res://.godot/imported/1.png-441c7fa218a53b150bc32135717e8090.ctex"]
+source_file="res://assets/textures/Backgrounds/BlueCave/4.png"
+dest_files=["res://.godot/imported/4.png-e3240e0b7af7b08d2ec1a9bffd88c98b.ctex"]
 
 [params]
 
