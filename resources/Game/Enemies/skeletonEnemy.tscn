@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cyqjpc4xcw476" path="res://scripts/skeleton_enemy.gd" id="1_46s72"]
 [ext_resource type="Texture2D" uid="uid://bmtbhgyxh81p1" path="res://assets/textures/Enemies/Skeleton/Skeleton Walk.png" id="1_wtn4a"]
 [ext_resource type="Texture2D" uid="uid://duy8577xj57gn" path="res://assets/textures/Enemies/Skeleton/Skeleton Dead.png" id="2_46s72"]
+[ext_resource type="AudioStream" uid="uid://cot1lh76v0lwr" path="res://assets/Sound/Effects/BasicHit.mp3" id="2_ve1dc"]
 [ext_resource type="Texture2D" uid="uid://yr5hcnwnetm1" path="res://assets/textures/Enemies/Skeleton/Skeleton Idle.png" id="3_vkxpo"]
 [ext_resource type="Texture2D" uid="uid://c72k3uimp52y1" path="res://assets/textures/Enemies/Skeleton/Skeleton Hit.png" id="4_31ggh"]
 
@@ -123,46 +124,34 @@ step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Skeleton:frame")
+tracks/0/path = NodePath("Skeleton:hframes")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9000001, 1, 1.1, 1.2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+"values": [15]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Skeleton:hframes")
+tracks/1/path = NodePath("Skeleton:vframes")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [15]
+"values": [1]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Skeleton:vframes")
+tracks/2/path = NodePath("Skeleton:texture")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [1]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Skeleton:texture")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -285,16 +274,17 @@ _data = {
 }
 
 [node name="SkeletonEnemy" type="CharacterBody2D" unique_id=108251938]
-scale = Vector2(0.8, 0.8)
 collision_layer = 4
 collision_mask = 10
 script = ExtResource("1_46s72")
+hit_sound = ExtResource("2_ve1dc")
 
 [node name="Skeleton" type="Sprite2D" parent="." unique_id=1161399400]
 position = Vector2(0, -33.12628)
 scale = Vector2(2, 2)
 texture = ExtResource("2_46s72")
 hframes = 15
+frame = 1
 
 [node name="HitBox" type="Area2D" parent="." unique_id=2071524895]
 collision_layer = 4
@@ -310,3 +300,6 @@ shape = SubResource("RectangleShape2D_02kp5")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1548783713]
 libraries/ = SubResource("AnimationLibrary_jhyl4")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=353840047]
+rotation = -1.5707964

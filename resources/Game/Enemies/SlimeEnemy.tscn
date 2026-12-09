@@ -88,7 +88,7 @@ scale = Vector2(0.49738288, 0.49738288)
 collision_layer = 4
 collision_mask = 10
 script = ExtResource("1_q5wxx")
-hitSound = ExtResource("2_pnpp3")
+hit_sound = ExtResource("2_pnpp3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1797677231]
 position = Vector2(0, -23)

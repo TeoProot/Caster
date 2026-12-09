@@ -41,6 +41,8 @@ signal lives_changed(lives: int)
 @export var dot_spacing: float = 18.0
 @export var dot_speed: float = 50.0
 @export var dot_radius: float = 2.0
+@export var aim_rotation_speed: float = 3.5
+@export var aim_start_delay: float = 0.1
 
 @export_category("Melee")
 @export var slash_damage: float = 1.0
@@ -72,14 +74,14 @@ signal lives_changed(lives: int)
 @onready var slash_shapes = [
 	$Slash/SlashHitbox/ForwardShape,
 	$Slash/SlashHitbox/UpShape,
-	$Slash/SlashHitbox/DownShape
-	]
+	$Slash/SlashHitbox/DownShape,
+]
 @onready var slash_effect = $Slash/SlashEffect
 @onready var camera_shaker: PhantomCameraNoiseEmitter2D = $CameraShake
 
 var standing_cshape = preload("res://resources/knight_standing_cshape.tres")
 var crouching_cshape = preload("res://resources/knight_crouching_cshape.tres")
-var spell_scene = preload("res://resources/Game/Player/spell.tscn") 
+var spell_scene = preload("res://resources/Game/Player/spell.tscn")
 
 var is_crouching = false
 var stuck_under_object = false
@@ -99,6 +101,9 @@ var charges = 2
 
 var aim_end = Vector2.ZERO
 var aim_visible = false
+var aim_angle = 0.0
+var hold_start_msec = 0
+var last_aim_msec = 0
 
 var dead = false
 var stunned = false
@@ -108,8 +113,18 @@ var lives = 0:
 		lives = clampi(value, 0, max_lives)
 		lives_changed.emit(lives)
 
-enum SlashTypes { FORWARD, UP, DOWN }
-enum Action { NONE, SLASH, CHARGE, CAST, DASH }
+enum SlashTypes {
+	FORWARD,
+	UP,
+	DOWN,
+}
+enum Action {
+	NONE,
+	SLASH,
+	CHARGE,
+	CAST,
+	DASH,
+}
 var action = Action.NONE
 
 var already_hit = []
@@ -123,19 +138,24 @@ var slash_kind = SlashTypes.FORWARD
 
 var hitstop_left = 0.0
 
+
 func _ready():
 	lives = max_lives
 	add_to_group("player")
 	slash_effect.visible = false
 	disable_slash_hitbox()
 
+
 func _process(_delta):
-	var show_aim = can_shoot and charges > 0 and Input.is_action_pressed("shoot")
+	if action == Action.CHARGE:
+		rotate_aim()
+	var show_aim = action == Action.CHARGE and get_hold_seconds() > aim_start_delay
 	if show_aim:
 		update_aim_target()
 	if show_aim or aim_visible:
 		aim_visible = show_aim
 		queue_redraw()
+
 
 func _physics_process(delta):
 	if hitstop_left > 0.0:
@@ -144,28 +164,28 @@ func _physics_process(delta):
 		return
 	hitstop_left = 0.0
 	ap.speed_scale = 1.0
-	
+
 	if dead or stunned:
 		velocity.y = velocity.y + gravity * delta
 		velocity.x = move_toward(velocity.x, 0, 10)
 		move_and_slide()
 		return
-	
+
 	update_action(delta)
-	
+
 	if Input.is_action_just_pressed("attack"):
 		try_slash()
-	
+
 	update_wall_state(delta)
-	
+
 	if !is_on_floor() && !can_coyote_jump:
 		var g = gravity
 		if abs(velocity.y) < apex_threshold && Input.is_action_pressed("jump"):
-			g *= apex_gravity_multiplier  
+			g *= apex_gravity_multiplier
 		elif velocity.y > 0:
-			g *= fall_gravity_multiplier  
+			g *= fall_gravity_multiplier
 		velocity.y = min(velocity.y + g * delta, max_fall_speed)
-	
+
 	if is_wall_sliding:
 		velocity.y = min(velocity.y, wall_slide_speed)
 
@@ -175,15 +195,11 @@ func _physics_process(delta):
 	if Input.is_action_just_released("jump") && is_jumping && velocity.y < 0:
 		velocity.y *= jump_cut
 		is_jumping = false
-	
-	var can_aim = can_shoot and charges > 0
-	var aiming = can_aim and Input.is_action_pressed("shoot")
-	Engine.time_scale = aim_time_scale if aiming else 1.0
-	if Input.is_action_just_released("shoot") and can_aim:
-		shoot()
+
+	handle_cast()
 
 	var horizontal_direction = signf(Input.get_axis("move_left", "move_right"))
-	
+
 	if wall_jump_lock > 0.0:
 		wall_jump_lock -= delta
 	else:
@@ -200,10 +216,14 @@ func _physics_process(delta):
 	if is_crouching:
 		move_scale = 0.6
 	#if action == Action.SLASH and is_on_floor():
-		#move_scale *= slash_move_multiplier
+	#move_scale *= slash_move_multiplier
 	velocity.x = run_speed_x * move_scale + knockback.x
 
-	if horizontal_direction != 0 and action != Action.SLASH:
+	if action == Action.CHARGE:
+		var aim_x = cos(aim_angle)
+		if abs(aim_x) > 0.1:
+			switch_direction(signf(aim_x))
+	elif horizontal_direction != 0 and action != Action.SLASH:
 		switch_direction(horizontal_direction)
 
 	if Input.is_action_just_pressed("crouch") and is_on_floor():
@@ -247,8 +267,10 @@ func _physics_process(delta):
 
 	update_animations(horizontal_direction)
 
+
 func _draw():
 	draw_aim_dots()
+
 
 func draw_aim_dots():
 	if !aim_visible:
@@ -259,15 +281,16 @@ func draw_aim_dots():
 	if length < 1.0:
 		return
 	var dir = (to - from) / length
-	
+
 	var d = fmod(Time.get_ticks_msec() / 1000.0 * dot_speed, dot_spacing)
 	while d < length:
 		var fade = 1.0 - (d / length) * 0.6
 		draw_circle(from + dir * d, dot_radius, Color(1, 1, 1, fade))
 		d += dot_spacing
-		
+
 	draw_circle(to, 6.0, Color.RED)
 	draw_arc(to, spell_blast_radius, 0.0, TAU, 32, Color(1, 1, 1, 0.3), 1.0)
+
 
 func jump():
 	if is_on_floor() || can_coyote_jump:
@@ -281,13 +304,17 @@ func jump():
 			jump_buffered = true
 			jump_buffer_timer.start()
 
+
 func trigger_death():
 	dead = true
 	cancel_action()
 
+
 func heal(amount = 1):
-	if dead: return
+	if dead:
+		return
 	lives += amount
+
 
 func wall_jump():
 	velocity.y = -wall_jump_force.y
@@ -298,7 +325,7 @@ func wall_jump():
 	is_jumping = true
 	can_coyote_jump = false
 	switch_direction(sign(wall_normal.x))
-	
+
 
 func take_hit(damage: int = 1, fromPosition = null):
 	if invincible or dead:
@@ -320,6 +347,7 @@ func take_hit(damage: int = 1, fromPosition = null):
 			take_hit()
 			break
 
+
 func apply_knockback(fromPosition = null):
 	var dir: float
 	if fromPosition == null:
@@ -333,32 +361,67 @@ func apply_knockback(fromPosition = null):
 	velocity = Vector2(dir * knockback_on_hurt.x, knockback_on_hurt.y)
 	ap.play("fall") #Soon to be knockback
 
+
+func handle_cast():
+	if !GameState.has_ability(Abilities.Ability.CAST):
+		return
+	if Input.is_action_just_pressed("cast") and action == Action.NONE and can_shoot and charges > 0:
+		start_aim()
+	if action == Action.CHARGE:
+		var held = get_hold_seconds()
+		Engine.time_scale = aim_time_scale if held > aim_start_delay else 1.0
+		if !Input.is_action_pressed("cast"):
+			shoot()
+
+
+func start_aim():
+	action = Action.CHARGE
+	hold_start_msec = Time.get_ticks_msec()
+	last_aim_msec = hold_start_msec
+	aim_angle = PI if sprite.flip_h else 0.0
+
+
+func get_hold_seconds():
+	return (Time.get_ticks_msec() - hold_start_msec) / 1000.0
+
+
+func rotate_aim():
+	var now = Time.get_ticks_msec()
+	var real_delta = minf((now - last_aim_msec) / 1000.0, 0.1)
+	last_aim_msec = now
+	var turn = Input.get_axis("aim_left", "aim_right")
+	aim_angle = wrapf(aim_angle + turn * aim_rotation_speed * real_delta, -PI, PI)
+
+
 func update_aim_target():
 	var origin = global_position + Vector2(0, -16)
-	var dir = (get_global_mouse_position() - origin).normalized()
+	var dir = Vector2.from_angle(aim_angle)
 	var far_point = origin + dir * aim_max_distance
-	
+
 	var query = PhysicsRayQueryParameters2D.create(origin, far_point)
 	query.exclude = [get_rid()]
 	query.hit_from_inside = true
 	var hit = get_world_2d().direct_space_state.intersect_ray(query)
 	aim_end = hit.position if hit else far_point
 
+
 func shoot():
-	can_shoot = false
-	charges -= 1
+	var origin = global_position + Vector2(0, -16)
+	var aim_direction = Vector2.from_angle(aim_angle)
+
 	var spell = spell_scene.instantiate()
-	var spawn_pos = global_position + Vector2(0, -16)
-	spell.global_position = spawn_pos
-	var aim_direction = (get_global_mouse_position() - spawn_pos).normalized()
-	spell.direction = (get_global_mouse_position() - spawn_pos).normalized()
+	spell.global_position = origin + aim_direction * 16.0
 	spell.setup(aim_direction, spell_speed, spell_blast_radius, spell_blast_force)
 	get_parent().add_child(spell)
-	
+
 	var recoil = -aim_direction * recoil_force
 	knockback.x += recoil.x
 	velocity.y += recoil.y * recoil_vertical_scale
-	
+
+	charges -= 1
+	action = Action.NONE
+	Engine.time_scale = 1.0
+	can_shoot = false
 	await get_tree().create_timer(shoot_cooldown).timeout
 	can_shoot = true
 
@@ -366,28 +429,30 @@ func shoot():
 func apply_blast(impulse: Vector2):
 	knockback.x += impulse.x
 	if impulse.y < 0:
-		velocity.y = impulse.y 
+		velocity.y = impulse.y
 	else:
 		velocity.y += impulse.y
 	can_coyote_jump = false
 	is_jumping = false
 
+
 func update_wall_state(delta):
 	var dir = signf(Input.get_axis("move_left", "move_right"))
 	is_wall_sliding = false
 	wall_coyote = max(wall_coyote - delta, 0.0)
-	
+
 	if is_on_wall_only():
 		wall_normal = get_wall_normal()
 		wall_coyote = wall_coyote_time
-		
+
 		if velocity.y > 0 and dir != 0 and sign(dir) == -sign(wall_normal.x):
 			is_wall_sliding = true
+
 
 func try_ledge_forgiveness():
 	if !is_on_wall() or is_on_floor() or is_crouching:
 		return
-	
+
 	var dir = -sign(get_wall_normal().x)
 	if dir == 0 or signf(Input.get_axis("move_left", "move_right")) != dir:
 		return
@@ -399,15 +464,19 @@ func try_ledge_forgiveness():
 			global_position += Vector2(dir * ledge_forgiveness_push, -i)
 			return
 
+
 func _on_coyote_timer_timeout():
 	can_coyote_jump = false
+
 
 func _on_jump_buffer_timer_timeout():
 	jump_buffered = false
 
+
 func above_head_is_empty() -> bool:
 	var result = !crouch_raycast1.is_colliding() && !crouch_raycast2.is_colliding() && !crouch_raycast3.is_colliding()
 	return result
+
 
 func update_animations(horizontal_direction):
 	if action == Action.SLASH:
@@ -429,9 +498,11 @@ func update_animations(horizontal_direction):
 		else:
 			ap.play("fall")
 
+
 func switch_direction(horizontal_direction):
 	sprite.flip_h = (horizontal_direction == -1)
 	sprite.position.x = horizontal_direction * 4
+
 
 func crouch():
 	if is_crouching:
@@ -440,12 +511,14 @@ func crouch():
 	cshape.shape = crouching_cshape
 	cshape.position.y = -12
 
+
 func stand():
 	if not is_crouching:
 		return
 	is_crouching = false
 	cshape.shape = standing_cshape
 	cshape.position.y = -18
+
 
 func choose_slash_type() -> SlashTypes:
 	if Input.is_action_pressed("lookUp"):
@@ -454,6 +527,7 @@ func choose_slash_type() -> SlashTypes:
 		return SlashTypes.DOWN
 	return SlashTypes.FORWARD
 
+
 func slash_animation_name() -> String:
 	match slash_kind:
 		SlashTypes.UP:
@@ -461,6 +535,7 @@ func slash_animation_name() -> String:
 		SlashTypes.DOWN:
 			return "slash_down"
 	return "slash_forward"
+
 
 func try_slash():
 	if !GameState.has_ability(Abilities.Ability.SLASH):
@@ -472,33 +547,36 @@ func try_slash():
 	elif action == Action.NONE:
 		start_slash()
 
+
 func start_slash():
 	action = Action.SLASH
 	already_hit.clear()
 	slash_buffered = false
 	slash_kind = choose_slash_type()
-	
+
 	if slash_kind == SlashTypes.FORWARD and combo_timer > 0.0:
 		slashIndex = (slashIndex + 1) % maxChainSlash
 	else:
 		slashIndex = 0
 	combo_timer = 0.0
-	
+
 	currentSlashDamage = slash_damage * get_combo_multi()
-	
+
 	var h = signf(Input.get_axis("move_left", "move_right"))
 	if h != 0:
 		switch_direction(h)
 	slash_pivot.scale.x = -1 if sprite.flip_h else 1
-	
+
 	var anim := slash_animation_name()
 	if ap.has_animation(anim):
 		ap.stop()
 		ap.play(anim)
-		action_time_left = 0.3
+		action_time_left = ap.get_animation(anim).length
+
 
 func get_combo_multi() -> float:
 	return comboMultipliers[min(slashIndex, comboMultipliers.size() - 1)]
+
 
 func update_action(delta):
 	combo_timer = max(combo_timer - delta, 0.0)
@@ -507,6 +585,7 @@ func update_action(delta):
 		if action_time_left <= 0.0:
 			end_slash()
 
+
 func end_slash():
 	var chain = slash_buffered
 	cancel_action()
@@ -514,12 +593,13 @@ func end_slash():
 	if chain:
 		start_slash()
 
+
 func _on_slash_hitbox_area_entered(area):
 	var target = area.get_parent()
 	if target in already_hit:
 		return
 	already_hit.append(target)
-	
+
 	var hit_something = false
 	if target.has_method("take_damage"):
 		target.take_damage(currentSlashDamage, global_position)
@@ -530,14 +610,16 @@ func _on_slash_hitbox_area_entered(area):
 		hit_something = true
 	if !hit_something:
 		return
-	
+
 	start_hitstop(hitstop_time)
 	if slash_kind == SlashTypes.DOWN:
 		pogo()
 
+
 func start_hitstop(duration: float):
 	hitstop_left = max(hitstop_left, duration)
 	ap.speed_scale = 0.0
+
 
 func freeze_target(target: Node, duration: float) -> void:
 	if not is_instance_valid(target):
@@ -548,10 +630,12 @@ func freeze_target(target: Node, duration: float) -> void:
 	if is_instance_valid(target):
 		target.process_mode = old_mode
 
+
 func pogo():
 	velocity.y = -pogo_force
 	is_jumping = false
 	can_coyote_jump = false
+
 
 func cancel_action():
 	if ap.current_animation.begins_with("slash"):
@@ -564,9 +648,11 @@ func cancel_action():
 	ap.speed_scale = 1.0
 	hitstop_left = 0.0
 
+
 func disable_slash_hitbox():
 	for shape in slash_shapes:
 		shape.set_deferred("disabled", true)
+
 
 func _exit_tree() -> void:
 	Engine.time_scale = 1.0
