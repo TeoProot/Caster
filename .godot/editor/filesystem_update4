@@ -1,9 +1,5 @@
-res://resources/Game/Enemies/skeletonEnemy.tscn
-res://addons/phantom_camera/themes/theme.tres
-res://scripts/skeleton_enemy.gd
-res://scenes/Lvl0.tscn
-res://resources/Game/Backgrounds/jungle_background_parallax.tscn
-res://scripts/slimeEnemy.gd
-res://resources/Game/Enemies/SlimeEnemy.tscn
 res://scripts/player.gd
-res://resources/Game/Player/player.tscn
+res://scenes/Lvl0.tscn
+res://addons/phantom_camera/themes/theme.tres
+res://resources/Game/Enemies/skeletonEnemy.tscn
+res://scripts/skeleton_enemy.gd

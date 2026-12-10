@@ -83,6 +83,8 @@ var standing_cshape = preload("res://resources/knight_standing_cshape.tres")
 var crouching_cshape = preload("res://resources/knight_crouching_cshape.tres")
 var spell_scene = preload("res://resources/Game/Player/spell.tscn")
 
+var slash_noise: AudioStream = preload("res://assets/Sound/Effects/SwordWhoosh.mp3")
+
 var is_crouching = false
 var stuck_under_object = false
 var can_coyote_jump = false
@@ -548,6 +550,18 @@ func try_slash():
 		start_slash()
 
 
+func play_sound(stream: AudioStream):
+	if stream == null:
+		return
+	var p := AudioStreamPlayer2D.new()
+	p.pitch_scale = randf_range(0.9, 1.1)
+	p.stream = stream
+	p.global_position = global_position
+	p.finished.connect(p.queue_free)
+	get_tree().current_scene.add_child(p)
+	p.play(0.1)
+
+
 func start_slash():
 	action = Action.SLASH
 	already_hit.clear()
@@ -572,6 +586,7 @@ func start_slash():
 		ap.stop()
 		ap.play(anim)
 		action_time_left = ap.get_animation(anim).length
+		play_sound(slash_noise)
 
 
 func get_combo_multi() -> float:

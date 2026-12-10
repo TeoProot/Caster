@@ -7,11 +7,13 @@ extends CharacterBody2D
 
 @onready var hitbox = $HitBox
 @onready var ap = $AnimationPlayer
+@onready var raycast = $RayCast2D
 
 var health: int = 3
 var direction: int = -1
 var taking_dmg: bool = false
 var is_dead: bool = false
+var seeing_player: bool = false
 
 
 func _physics_process(delta: float) -> void:
@@ -27,12 +29,18 @@ func _physics_process(delta: float) -> void:
 			direction *= -1
 		velocity.x = speed * direction
 		$Skeleton.flip_h = direction == -1
+		if check_for_player():
+			seeing_player = true
 	else:
 		velocity.x = 0
 	if taking_dmg:
 		velocity.x = 0
 	move_and_slide()
 	animation_manager()
+
+
+func check_for_player():
+	return raycast.get_collider()
 
 
 func play_sound(stream: AudioStream):

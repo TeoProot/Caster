@@ -62,8 +62,11 @@ apex_threshold = 100.0
 wall_jump_force = Vector2(300, 430)
 spell_blast_radius = 200.0
 aim_time_scale = 0.1
+aim_start_delay = 0.07
 max_lives = 5
+combo_window = 0.2
 hitstop_time = 0.075
+pogo_force = 450
 
 [node name="SpawnMarker" type="Marker2D" parent="." unique_id=923380423]
 position = Vector2(0, -21)
