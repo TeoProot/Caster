@@ -1,5 +1,8 @@
+res://resources/Game/Enemies/skeletonEnemy.tscn
+res://addons/phantom_camera/themes/theme.tres
 res://scripts/player.gd
 res://scenes/Lvl0.tscn
-res://addons/phantom_camera/themes/theme.tres
-res://resources/Game/Enemies/skeletonEnemy.tscn
-res://scripts/skeleton_enemy.gd
+res://resources/Game/Player/spell.tscn
+res://scripts/spell.gd
+res://scripts/explosion.gd
+res://resources/Game/Player/explosion.tscn

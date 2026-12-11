@@ -230,17 +230,11 @@ func _physics_process(delta):
 
 	if Input.is_action_just_pressed("crouch") and is_on_floor():
 		crouch()
-	elif Input.is_action_just_released("crouch"):
-		if above_head_is_empty():
-			stand()
-		else:
-			if stuck_under_object != true:
-				stuck_under_object = true
-
-	if stuck_under_object && above_head_is_empty():
-		if !Input.is_action_pressed("crouch"):
-			stand()
-			stuck_under_object = false
+	elif (
+		is_crouching and (!Input.is_action_pressed("crouch") or !is_on_floor())
+		and above_head_is_empty()
+	):
+		stand()
 
 	var was_on_floor = is_on_floor()
 
