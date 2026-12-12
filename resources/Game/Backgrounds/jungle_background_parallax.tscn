@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c8hoxj5h23wot" path="res://assets/textures/Backgrounds/Jungle/j3.png" id="2_nqwo0"]
 [ext_resource type="Texture2D" uid="uid://nj7xecmx874n" path="res://assets/textures/Backgrounds/Jungle/j2.png" id="3_giuin"]
 [ext_resource type="Texture2D" uid="uid://c1kapn4htroq" path="res://assets/textures/Backgrounds/Jungle/j1.png" id="4_k4lnm"]
+[ext_resource type="Texture2D" uid="uid://b4b3gon3fr7ev" path="res://assets/textures/Backgrounds/Jungle/parallax-demon-woods-close-trees.png" id="5_nqwo0"]
 
 [node name="JungleBackgroundParallax" type="Node2D" unique_id=1755032097]
 
@@ -30,5 +31,18 @@ texture = ExtResource("3_giuin")
 scroll_scale = Vector2(0.8, 0.8)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D4" unique_id=501131893]
-modulate = Color(0.9107748, 0.9308, 0.67703915, 1)
+modulate = Color(0.75519663, 0.55048805, 0.47824848, 1)
 texture = ExtResource("4_k4lnm")
+
+[node name="Parallax2D5" type="Parallax2D" parent="." unique_id=29947619]
+visible = false
+modulate = Color(0.41598046, 0.41598043, 0.4159804, 1)
+z_index = 4096
+scale = Vector2(7, 7)
+scroll_scale = Vector2(1.1, 1.1)
+repeat_size = Vector2(592, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D5" unique_id=965156356]
+modulate = Color(0.75519663, 0.55048805, 0.47824848, 1)
+position = Vector2(-47, -16)
+texture = ExtResource("5_nqwo0")

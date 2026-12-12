@@ -6,3 +6,5 @@ res://resources/Game/Player/spell.tscn
 res://scripts/spell.gd
 res://scripts/explosion.gd
 res://resources/Game/Player/explosion.tscn
+res://scripts/skeleton_enemy.gd
+res://resources/Game/Backgrounds/jungle_background_parallax.tscn
