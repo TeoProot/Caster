@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cyqjpc4xcw476" path="res://scripts/skeleton_enemy.gd" id="1_46s72"]
 [ext_resource type="Texture2D" uid="uid://bmtbhgyxh81p1" path="res://assets/textures/Enemies/Skeleton/Skeleton Walk.png" id="1_wtn4a"]
 [ext_resource type="Texture2D" uid="uid://duy8577xj57gn" path="res://assets/textures/Enemies/Skeleton/Skeleton Dead.png" id="2_46s72"]
-[ext_resource type="AudioStream" uid="uid://cot1lh76v0lwr" path="res://assets/Sound/Effects/BasicHit.mp3" id="2_ve1dc"]
+[ext_resource type="AudioStream" uid="uid://cohloxignc7fn" path="res://assets/Sound/Effects/SkeletonHit.mp3" id="2_st81c"]
 [ext_resource type="Texture2D" uid="uid://yr5hcnwnetm1" path="res://assets/textures/Enemies/Skeleton/Skeleton Idle.png" id="3_vkxpo"]
 [ext_resource type="Texture2D" uid="uid://c72k3uimp52y1" path="res://assets/textures/Enemies/Skeleton/Skeleton Hit.png" id="4_31ggh"]
 [ext_resource type="Texture2D" uid="uid://d32yve147bc2w" path="res://assets/textures/Enemies/Skeleton/Skeleton Attack.png" id="4_st81c"]
@@ -136,10 +136,10 @@ tracks/9/path = NodePath("DamageBox/Axe/AxeTop:disabled")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0, 1.1852853),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.5781444, 0.6406725, 1.1852853),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [false, true]
+"values": [true, false, true, true]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
@@ -148,10 +148,10 @@ tracks/10/path = NodePath("DamageBox/Axe/AxeBototm:disabled")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0, 1.1852853),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.5781444, 0.6406725, 1.1852853),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [false, true]
+"values": [true, false, true, true]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
@@ -657,7 +657,7 @@ _data = {
 collision_layer = 4
 collision_mask = 10
 script = ExtResource("1_46s72")
-hit_sound = ExtResource("2_ve1dc")
+hit_sound = ExtResource("2_st81c")
 axe_dmg = 1.0
 walker = true
 

@@ -69,13 +69,11 @@ align_position_with_view = Callable()
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0481138, 0.519002, 1.919604)
 mesh = SubResource("CapsuleMesh_2h36r")
-skeleton = NodePath("")
 surface_material_override/0 = SubResource("StandardMaterial3D_w3olp")
 
 [node name="PlayerMeshInstance3D2" type="MeshInstance3D" parent="NPCs" unique_id=1920104447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5116863, 0.519, 2.041045)
 mesh = SubResource("CapsuleMesh_2h36r")
-skeleton = NodePath("")
 surface_material_override/0 = SubResource("StandardMaterial3D_cw102")
 
 [node name="Environment" type="Node" parent="." unique_id=1950491989]

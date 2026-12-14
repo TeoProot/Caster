@@ -653,7 +653,7 @@ func cancel_action():
 	action = Action.NONE
 	slash_buffered = false
 	combo_timer = 0.0
-	Engine.time_scale = 1
+	Engine.time_scale = 1.0
 	ap.speed_scale = 1.0
 	hitstop_left = 0.0
 

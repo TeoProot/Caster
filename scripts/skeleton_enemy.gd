@@ -154,6 +154,7 @@ func play_sound(stream: AudioStream):
 	var p := AudioStreamPlayer2D.new()
 	p.pitch_scale = randf_range(0.9, 1.1)
 	p.stream = stream
+	p.pitch_scale = randf_range(0.9, 1.1)
 	p.global_position = global_position
 	p.finished.connect(p.queue_free)
 	get_tree().current_scene.add_child(p)

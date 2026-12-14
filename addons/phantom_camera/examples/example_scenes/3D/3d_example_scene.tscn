@@ -286,7 +286,6 @@ metadata/_edit_lock_ = true
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Environment/Environment/West Wall" unique_id=979377524]
 mesh = SubResource("BoxMesh_gyp5s")
-skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Environment/West Wall" unique_id=1762595712]
 shape = SubResource("BoxShape3D_lfaqs")
@@ -298,7 +297,6 @@ metadata/_edit_lock_ = true
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Environment/Environment/East Wall" unique_id=1010492661]
 mesh = SubResource("BoxMesh_gyp5s")
-skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Environment/East Wall" unique_id=1909297162]
 shape = SubResource("BoxShape3D_lfaqs")
@@ -310,7 +308,6 @@ metadata/_edit_lock_ = true
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Environment/Environment/North Wall" unique_id=1252189202]
 mesh = SubResource("BoxMesh_n70lt")
-skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Environment/North Wall" unique_id=574212125]
 shape = SubResource("BoxShape3D_jxmqm")
@@ -322,7 +319,6 @@ metadata/_edit_group_ = true
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Environment/Environment/South Wall" unique_id=134624550]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
 mesh = SubResource("BoxMesh_x0tgm")
-skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Environment/South Wall" unique_id=1214242150]
 shape = SubResource("BoxShape3D_t67ef")
