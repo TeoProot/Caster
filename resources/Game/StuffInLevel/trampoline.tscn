@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cruhk7h1v5uiw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_valo8"]
+
+[node name="Trampoline" type="Area2D" unique_id=1377673607]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=209472654]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1840279418]
+shape = SubResource("RectangleShape2D_valo8")

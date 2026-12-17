@@ -18,6 +18,8 @@ var explosion_scene = preload("res://resources/Game/Player/explosion.tscn")
 
 var direction = Vector2.RIGHT
 
+var life := 0.0
+
 
 func setup(dir: Vector2, new_speed: float, new_radius: float, new_force: float):
 	direction = dir
@@ -33,6 +35,9 @@ func _ready():
 
 func _physics_process(delta):
 	global_position += direction * speed * delta
+	life += delta
+	if life > 2.5:
+		queue_free()
 
 
 func _on_body_entered(_body):
@@ -43,7 +48,7 @@ func _on_body_entered(_body):
 
 func trigger_cinematic_bars():
 	var black_bars = get_tree().get_first_node_in_group("black_bars")
-	black_bars.trigger(0.2)
+	black_bars.trigger(0.2, 1.25, slow_scale)
 
 
 func play_sound(stream: AudioStream):

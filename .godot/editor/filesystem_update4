@@ -1,6 +1,10 @@
-res://resources/Game/Enemies/SlimeEnemy.tscn
+res://resources/Game/StuffInLevel/trampoline.tscn
 res://addons/phantom_camera/themes/theme.tres
-res://scripts/slimeEnemy.gd
-res://scripts/skeleton_enemy.gd
+res://resources/Game/Player/player.tscn
 res://scripts/player.gd
-res://resources/Game/Enemies/skeletonEnemy.tscn
+res://scenes/Lvl0.tscn
+res://scripts/spell.gd
+res://scripts/blackBars.gd
+res://resources/All Else/Graphics/outline.gdshader
+res://resources/foreground.tscn
+res://resources/Game/Enemies/SlimeEnemy.tscn

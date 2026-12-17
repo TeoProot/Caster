@@ -61,7 +61,7 @@ signal lives_changed(lives: int)
 @export var pogo_force = 400
 
 @onready var ap = $AnimationPlayer
-@onready var sprite = $Sprite2D
+@onready var sprite = $VisualPivot/Sprite2D
 @onready var cshape = $PhysicsHitbox
 @onready var crouch_raycast1 = $Crouch_Raycast_1
 @onready var crouch_raycast2 = $Crouch_Raycast_2
@@ -69,15 +69,16 @@ signal lives_changed(lives: int)
 @onready var coyote_timer = $CoyoteTimer
 @onready var jump_buffer_timer = $JumpBufferTimer
 @onready var hurtbox = $HurtHitBox
-@onready var slash_pivot = $Slash
-@onready var slash_hitbox = $Slash/SlashHitbox
+@onready var slash_pivot = $VisualPivot/Slash
+@onready var slash_hitbox = $VisualPivot/Slash/SlashHitbox
 @onready var slash_shapes = [
-	$Slash/SlashHitbox/ForwardShape,
-	$Slash/SlashHitbox/UpShape,
-	$Slash/SlashHitbox/DownShape,
+	$VisualPivot/Slash/SlashHitbox/ForwardShape,
+	$VisualPivot/Slash/SlashHitbox/UpShape,
+	$VisualPivot/Slash/SlashHitbox/DownShape,
 ]
-@onready var slash_effect = $Slash/SlashEffect
+@onready var slash_effect = $VisualPivot/Slash/SlashEffect
 @onready var camera_shaker: PhantomCameraNoiseEmitter2D = $CameraShake
+@onready var visual = $VisualPivot
 
 var standing_cshape = preload("res://resources/knight_standing_cshape.tres")
 var crouching_cshape = preload("res://resources/knight_crouching_cshape.tres")
@@ -146,6 +147,7 @@ func _ready():
 	add_to_group("player")
 	slash_effect.visible = false
 	disable_slash_hitbox()
+	sprite.scale = Vector2(1, 1)
 
 
 func _process(_delta):
@@ -361,7 +363,7 @@ func apply_knockback(fromPosition = null):
 func handle_cast():
 	if !GameState.has_ability(Abilities.Ability.CAST):
 		return
-	if Input.is_action_just_pressed("cast") and action == Action.NONE and can_shoot and charges > 0:
+	if Input.is_action_pressed("cast") and action == Action.NONE and can_shoot and charges > 0:
 		start_aim()
 	if action == Action.CHARGE:
 		var held = get_hold_seconds()
@@ -375,6 +377,9 @@ func start_aim():
 	hold_start_msec = Time.get_ticks_msec()
 	last_aim_msec = hold_start_msec
 	aim_angle = PI if sprite.flip_h else 0.0
+	var bars = get_tree().get_first_node_in_group("black_bars")
+	if bars:
+		bars.stop_time_effect()
 
 
 func get_hold_seconds():
@@ -647,13 +652,14 @@ func pogo():
 
 
 func cancel_action():
+	if action == Action.CHARGE:
+		Engine.time_scale = 1.0
 	if ap.current_animation.begins_with("slash"):
 		ap.seek(ap.current_animation_length, true)
 	disable_slash_hitbox()
 	action = Action.NONE
 	slash_buffered = false
 	combo_timer = 0.0
-	Engine.time_scale = 1.0
 	ap.speed_scale = 1.0
 	hitstop_left = 0.0
 
@@ -661,6 +667,10 @@ func cancel_action():
 func disable_slash_hitbox():
 	for shape in slash_shapes:
 		shape.set_deferred("disabled", true)
+
+
+func is_aiming() -> bool:
+	return action == Action.CHARGE
 
 
 func _exit_tree() -> void:
