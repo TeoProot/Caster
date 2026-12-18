@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bofk02i52wj6i"]
+
+[node name="credits" type="Control" unique_id=898518082]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1862303294]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=27260338]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1020123350]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1614084567]
+layout_mode = 2
+text = "https://admurin.itch.io/ for a TON of enemies
+"

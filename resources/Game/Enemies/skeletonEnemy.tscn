@@ -671,7 +671,7 @@ hframes = 11
 
 [node name="DamageBox" type="Area2D" parent="." unique_id=2071524895]
 collision_layer = 4
-collision_mask = 7
+collision_mask = 3
 
 [node name="Player" type="CollisionShape2D" parent="DamageBox" unique_id=343273584]
 position = Vector2(-6, -25.643415)

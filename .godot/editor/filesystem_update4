@@ -1,10 +1,7 @@
-res://resources/Game/StuffInLevel/trampoline.tscn
-res://addons/phantom_camera/themes/theme.tres
-res://resources/Game/Player/player.tscn
-res://scripts/player.gd
-res://scenes/Lvl0.tscn
-res://scripts/spell.gd
-res://scripts/blackBars.gd
-res://resources/All Else/Graphics/outline.gdshader
 res://resources/foreground.tscn
-res://resources/Game/Enemies/SlimeEnemy.tscn
+res://addons/phantom_camera/themes/theme.tres
+res://resources/All Else/Graphics/outline.gdshader
+res://resources/All Else/UI/credits.tscn
+res://resources/Game/Bosses/froakie.tscn
+res://scripts/froakie.gd
+res://resources/Game/Enemies/skeletonEnemy.tscn
