@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bc21lt6uru5fm"
-path="res://.godot/imported/Tileset.png-dd99bb3a0d49b095227af9ff04f6cad7.ctex"
+uid="uid://bw3rjhiusxjj6"
+path="res://.godot/imported/tile_set_aleatorio.png-a0fb4eab026a0708c2f03d58e7175232.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/Tileset/Tileset.png"
-dest_files=["res://.godot/imported/Tileset.png-dd99bb3a0d49b095227af9ff04f6cad7.ctex"]
+source_file="res://assets/textures/Tileset/tile_set_aleatorio.png"
+dest_files=["res://.godot/imported/tile_set_aleatorio.png-a0fb4eab026a0708c2f03d58e7175232.ctex"]
 
 [params]
 

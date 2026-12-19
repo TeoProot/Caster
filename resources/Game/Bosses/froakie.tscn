@@ -1,12 +1,18 @@
 [gd_scene format=3 uid="uid://b1f7qdwl6qaof"]
 
 [ext_resource type="Script" uid="uid://ctu2imt3x56yx" path="res://scripts/froakie.gd" id="1_acvua"]
+[ext_resource type="Shader" uid="uid://d0d8ikr5nicn4" path="res://resources/All Else/Graphics/flat_color.gdshader" id="1_eoisy"]
 [ext_resource type="Texture2D" uid="uid://dr05sh06jpabn" path="res://assets/textures/Bosses/Froakie/frogger_heal.png" id="1_nmfvh"]
 [ext_resource type="Texture2D" uid="uid://wk302o1f3yv5" path="res://assets/textures/Bosses/Froakie/frogger_hurt.png" id="2_5220m"]
 [ext_resource type="Texture2D" uid="uid://na2d2sxg0r6n" path="res://assets/textures/Bosses/Froakie/frogger_idle.png" id="3_iiyqr"]
 [ext_resource type="Texture2D" uid="uid://dtkhdri2j6x1b" path="res://assets/textures/Bosses/Froakie/frogger_move.png" id="4_acvua"]
 [ext_resource type="Texture2D" uid="uid://djabvlap0qtpd" path="res://assets/textures/Bosses/Froakie/frogger_spit.png" id="5_iiyqr"]
 [ext_resource type="Texture2D" uid="uid://dn2j0p1fijlub" path="res://assets/textures/Bosses/Froakie/frogger_tongue.png" id="6_acvua"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s2i7q"]
+shader = ExtResource("1_eoisy")
+shader_parameter/active = false
+shader_parameter/tint = Color(0.94328, 0.95741266, 0.99999994, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eoisy"]
 size = Vector2(40, 57)
@@ -399,6 +405,7 @@ script = ExtResource("1_acvua")
 [node name="Visual" type="Node2D" parent="." unique_id=540020886]
 
 [node name="Sprite2D" type="Sprite2D" parent="Visual" unique_id=1737863237]
+material = SubResource("ShaderMaterial_s2i7q")
 texture = ExtResource("1_nmfvh")
 hframes = 17
 
@@ -415,7 +422,7 @@ position = Vector2(-14.5, 48.5)
 shape = SubResource("RectangleShape2D_acvua")
 
 [node name="DamageBoxes" type="Area2D" parent="." unique_id=975369158]
-collision_layer = 4
+collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageBoxes" unique_id=162210009]
 shape = SubResource("RectangleShape2D_s2i7q")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cibwevh11n5n2"
-path="res://.godot/imported/Trees.png-5c32d0e70ae9ec2a86d64e4f5ed462a6.ctex"
+uid="uid://dg57obmot31rx"
+path="res://.godot/imported/MainTilesetMerged.png-e88e318224db54d945ad7595bc39b85b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/Tileset/Trees.png"
-dest_files=["res://.godot/imported/Trees.png-5c32d0e70ae9ec2a86d64e4f5ed462a6.ctex"]
+source_file="res://assets/textures/Tileset/MainTilesetMerged.png"
+dest_files=["res://.godot/imported/MainTilesetMerged.png-e88e318224db54d945ad7595bc39b85b.ctex"]
 
 [params]
 

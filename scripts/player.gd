@@ -306,6 +306,8 @@ func jump():
 func trigger_death():
 	dead = true
 	cancel_action()
+	await get_tree().create_timer(1.0).timeout
+	get_tree().reload_current_scene()
 
 
 func heal(amount = 1):
@@ -331,6 +333,8 @@ func take_hit(damage: int = 1, fromPosition = null):
 	cancel_action()
 	lives -= damage
 	apply_knockback(fromPosition)
+	ap.play("get_hit")
+	start_hitstop(hitstop_time)
 	if lives <= 0:
 		trigger_death()
 		return
