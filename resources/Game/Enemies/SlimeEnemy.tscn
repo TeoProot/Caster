@@ -86,7 +86,7 @@ size = Vector2(44.23152, 28.147331)
 [node name="Slime" type="CharacterBody2D" unique_id=2097720404]
 scale = Vector2(0.49738288, 0.49738288)
 collision_layer = 4
-collision_mask = 10
+collision_mask = 8
 script = ExtResource("1_q5wxx")
 hit_sound = ExtResource("2_pnpp3")
 

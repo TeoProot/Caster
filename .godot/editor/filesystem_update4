@@ -1,12 +1,6 @@
-res://resources/foreground.tscn
-res://addons/phantom_camera/themes/theme.tres
-res://resources/All Else/Graphics/outline.gdshader
-res://resources/All Else/UI/credits.tscn
-res://resources/Game/Bosses/froakie.tscn
-res://scripts/froakie.gd
 res://resources/Game/Enemies/skeletonEnemy.tscn
-res://resources/All Else/Graphics/flat_color.gdshader
-res://resources/Game/Player/player.tscn
+res://addons/phantom_camera/themes/theme.tres
 res://resources/All Else/Graphics/get_hit.gdshader
-res://scripts/player.gd
-res://scenes/Lvl0.tscn
+res://resources/All Else/Graphics/flat_color.gdshader
+res://resources/All Else/Graphics/outline.gdshader
+res://resources/Game/Enemies/SlimeEnemy.tscn
